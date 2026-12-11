@@ -1,14 +1,15 @@
 import { Component, OnInit } from '@angular/core';
-import { Site } from './site';
+import { Site } from '../../models/site';
 import { FormsModule } from '@angular/forms';
 import { NgFor, NgIf, DatePipe } from '@angular/common';
-import { Zone } from './zone';
-import { Post } from './post';
-import { SpaceService } from '../space.service';
+import { Zone } from '../../models/zone';
+import { Post } from '../../models/post';
+import { SpaceService } from '../../services/space.service';
+import { CalendrierComponent } from '../Components/calendrier/calendrier.component';
 
 @Component({
   selector: 'app-space',
-  imports: [FormsModule, NgFor, NgIf, DatePipe],
+  imports: [FormsModule, NgFor, NgIf, DatePipe, CalendrierComponent],
   templateUrl: './space.component.html',
   styleUrl: './space.component.css',
 })

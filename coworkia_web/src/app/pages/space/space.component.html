@@ -79,25 +79,13 @@
     </ul>
   </div>
 
-  <div
-    class="post_list"
-    *ngIf="selectedSite && selectedZone && startedDate && endingDate"
-  >
-    <h2>
-      Calendrier du {{ startedDate | date: "dd/MM/yyyy" }} au
-      {{ endingDate | date: "dd/MM/yyyy" }}
-    </h2>
-
-    <table class="reservation_info">
-      <tr>
-        <td>&nbsp;</td>
-        <th *ngFor="let date of datesBetween">
-          {{ date | date: "dd/MM/yyyy" }}
-        </th>
-      </tr>
-      <tr *ngFor="let post of displayedPosts" class="reservation_detail">
-        <th>{{ post.code }}</th>
-      </tr>
-    </table>
+  <div *ngIf="selectedSite && selectedZone && startedDate && endingDate">
+    <app-calendrier
+      [selectedSite]="selectedSite"
+      [selectedZone]="selectedZone"
+      [selectedPost]="selectedPost"
+      [startedDate]="startedDate"
+      [endingDate]="endingDate"
+    ></app-calendrier>
   </div>
 </section>

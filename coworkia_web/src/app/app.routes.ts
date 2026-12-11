@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { HomeComponent } from './home/home.component';
-import { SpaceComponent } from './space/space.component';
+import { HomeComponent } from './pages/home/home.component';
+import { SpaceComponent } from './pages/space/space.component';
 
 export const routes: Routes = [
   {
