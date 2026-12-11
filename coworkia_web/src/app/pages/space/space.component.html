@@ -83,7 +83,13 @@
 
     <div
       class="calendrier_container"
-      *ngIf="selectedSite && selectedZone && startedDate && endingDate"
+      *ngIf="
+        selectedSite &&
+        selectedZone &&
+        startedDate &&
+        endingDate &&
+        endingDate >= startedDate
+      "
     >
       <app-calendrier
         [selectedSite]="selectedSite"

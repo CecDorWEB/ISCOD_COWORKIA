@@ -3,6 +3,8 @@ import { Site } from '../../../models/site';
 import { Zone } from '../../../models/zone';
 import { Post } from '../../../models/post';
 import { NgFor, DatePipe } from '@angular/common';
+import { Reservation } from '../../../models/reservation';
+import { ReservationService } from '../../../services/reservation.service';
 
 @Component({
   selector: 'app-calendrier',
@@ -17,17 +19,29 @@ export class CalendrierComponent {
   @Input() startedDate?: Date;
   @Input() endingDate?: Date;
 
-  get datesBetween(): Date[] {
+  reservations: Reservation[] = [];
+
+  constructor(private reservationService: ReservationService) {}
+
+  get datesBetween(): string[] {
     if (!this.startedDate || !this.endingDate) {
       return [];
     }
 
-    const dates: Date[] = [];
+    const dates: string[] = [];
     const current = new Date(this.startedDate);
     const end = new Date(this.endingDate);
 
     while (current <= end) {
-      dates.push(new Date(current));
+      const formattedDate =
+        current.getFullYear() +
+        '-' +
+        String(current.getMonth() + 1).padStart(2, '0') +
+        '-' +
+        String(current.getDate()).padStart(2, '0');
+
+      dates.push(formattedDate);
+
       current.setDate(current.getDate() + 1);
     }
 
@@ -40,5 +54,34 @@ export class CalendrierComponent {
     }
 
     return this.selectedZone?.posts ?? [];
+  }
+
+  ngOnInit(): void {
+    const search = {
+      startingDate: this.startedDate,
+      endingDate: this.endingDate,
+      siteId: this.selectedSite?.id,
+      zoneId: this.selectedZone?.id,
+      postId: this.selectedPost?.id || null,
+    };
+
+    console.log(search);
+
+    this.reservationService.getReservationsByDate(search).subscribe({
+      next: (data) => {
+        this.reservations = data;
+        console.log(data);
+      },
+      error: (err) => {
+        console.error(err);
+      },
+    });
+  }
+
+  isReserved(postId: number, day: string): boolean {
+    return this.reservations.some(
+      (reservation) =>
+        reservation.postId === postId && reservation.reservationDay === day,
+    );
   }
 }

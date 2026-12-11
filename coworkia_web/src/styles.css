@@ -2,18 +2,18 @@
   /*Colors*/
   --background_color: #f3f0eb;
   --background_color_light: #fdf8f2;
-  --border_color: #dfe3e8;
+  --light_color: #dfe3e8;
   --primary_color: #203552;
   --primary_color_light: #2c5282;
   --secondary_color: #71c9d5;
-  --secondary_color_light: #71c9d5;
+  --secondary_color_light: #83d6e0af;
 
   /*Text*/
   --principal_font: "Manrope", sans-serif;
   --secondary_font: "Inter", sans-serif;
 
   /*Border*/
-  --border: 1px solid #dfe3e8;
+  --border: 1px solid var(--light_color);
   --radius: 8px;
 }
 

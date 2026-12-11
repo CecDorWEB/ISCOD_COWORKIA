@@ -1,2 +1,40 @@
-.calendrier_container {
+.reservation_table {
+  font-family: var(--secondary_font);
+  border-spacing: 0.3em 0.4em;
+}
+
+.ordonnee {
+  padding: 0.5em 1em;
+  border-radius: var(--radius);
+}
+
+.abscisse {
+  padding: 0.2em 1em 0.2em 0;
+  min-width: 80px;
+}
+
+.reservation_detail {
+  padding: 0;
+  height: 20px;
+  border: 1px solid var(--primary_color_light);
+  border-radius: var(--radius);
+}
+
+.reservation_detail a,
+.reservation_detail img {
+  display: flex;
+  height: 100%;
+  margin: auto;
+}
+
+.deja_reserve {
+  width: 18px;
+  margin-top: 0.2em;
+}
+
+.disponible {
+  color: transparent;
+  background-color: var(--secondary_color_light);
+  text-align: center;
+  border-radius: var(--radius);
 }
