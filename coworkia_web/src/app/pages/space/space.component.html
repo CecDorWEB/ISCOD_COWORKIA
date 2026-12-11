@@ -1,91 +1,97 @@
 <div class="banniere">
   <h1>{{ title }}</h1>
 </div>
-<section class="consult_container">
-  <div class="selection_menu">
-    <div class="select_item">
-      <h3><label for="site-select">Choix du site :</label></h3>
-      <select name="sites" id="site-select" [(ngModel)]="selectedSite">
-        <option [ngValue]="undefined">--Veuillez choisir une option--</option>
-        <option *ngFor="let site of sites" [ngValue]="site">
-          {{ site.name }}
-        </option>
-      </select>
+<div class="consult_container">
+  <section class="filter_container">
+    <div class="selection_menu">
+      <div class="select_item">
+        <h3><label for="site-select">Choix du site :</label></h3>
+        <select name="sites" id="site-select" [(ngModel)]="selectedSite">
+          <option [ngValue]="undefined">--Veuillez choisir une option--</option>
+          <option *ngFor="let site of sites" [ngValue]="site">
+            {{ site.name }}
+          </option>
+        </select>
+      </div>
+      <div class="select_item">
+        <h3><label for="zone-select">Choisissez une zone :</label></h3>
+        <select name="zones" id="zone-select" [(ngModel)]="selectedZone">
+          <option [ngValue]="undefined">--Veuillez choisir une option--</option>
+          <option *ngFor="let zone of selectedSite?.zones" [ngValue]="zone">
+            {{ zone.name }}
+          </option>
+        </select>
+      </div>
+      <div class="select_item">
+        <h3><label for="post-select">Choisissez un bureau :</label></h3>
+        <select name="posts" id="post-select" [(ngModel)]="selectedPost">
+          <option [ngValue]="undefined">--Veuillez choisir une option--</option>
+          <option *ngFor="let post of selectedZone?.posts" [ngValue]="post">
+            {{ post.code }}
+          </option>
+        </select>
+      </div>
+      <div class="select_item">
+        <h3><label for="start_date">Date de début:</label></h3>
+        <input
+          type="date"
+          id="start_date"
+          name="start_date"
+          [(ngModel)]="startedDate"
+        />
+      </div>
+      <div class="select_item">
+        <h3><label for="end_date">Date de fin:</label></h3>
+        <input
+          type="date"
+          id="end_date"
+          name="end_date"
+          [(ngModel)]="endingDate"
+        />
+      </div>
     </div>
-    <div class="select_item">
-      <h3><label for="zone-select">Choisissez une zone :</label></h3>
-      <select name="zones" id="zone-select" [(ngModel)]="selectedZone">
-        <option [ngValue]="undefined">--Veuillez choisir une option--</option>
-        <option *ngFor="let zone of selectedSite?.zones" [ngValue]="zone">
-          {{ zone.name }}
-        </option>
-      </select>
+  </section>
+  <section class="affichage_container">
+    <div class="zone_list" *ngIf="selectedSite && !selectedZone">
+      <h2>Liste des zones du site :</h2>
+
+      <ul class="zone_info">
+        <li *ngFor="let zone of selectedSite?.zones" class="zone_detail">
+          <p>{{ zone.name }} [{{ zone.acronyme }}]</p>
+          <p>{{ zone.posts.length }} postes</p>
+        </li>
+      </ul>
     </div>
-    <div class="select_item">
-      <h3><label for="post-select">Choisissez un bureau :</label></h3>
-      <select name="posts" id="post-select" [(ngModel)]="selectedPost">
-        <option [ngValue]="undefined">--Veuillez choisir une option--</option>
-        <option *ngFor="let post of selectedZone?.posts" [ngValue]="post">
-          {{ post.code }}
-        </option>
-      </select>
+
+    <div
+      class="post_list"
+      *ngIf="
+        selectedSite &&
+        selectedZone &&
+        !selectedPost &&
+        (!startedDate || !endingDate)
+      "
+    >
+      <h2>Liste des bureaux de la zone:</h2>
+
+      <ul class="post_info">
+        <li *ngFor="let post of selectedZone?.posts" class="post_detail">
+          <p>{{ post.code }}</p>
+        </li>
+      </ul>
     </div>
-    <div class="select_item">
-      <h3><label for="start_date">Date de début:</label></h3>
-      <input
-        type="date"
-        id="start_date"
-        name="start_date"
-        [(ngModel)]="startedDate"
-      />
+
+    <div
+      class="calendrier_container"
+      *ngIf="selectedSite && selectedZone && startedDate && endingDate"
+    >
+      <app-calendrier
+        [selectedSite]="selectedSite"
+        [selectedZone]="selectedZone"
+        [selectedPost]="selectedPost"
+        [startedDate]="startedDate"
+        [endingDate]="endingDate"
+      ></app-calendrier>
     </div>
-    <div class="select_item">
-      <h3><label for="end_date">Date de fin:</label></h3>
-      <input
-        type="date"
-        id="end_date"
-        name="end_date"
-        [(ngModel)]="endingDate"
-      />
-    </div>
-  </div>
-
-  <div class="zone_list" *ngIf="selectedSite && !selectedZone">
-    <h2>Liste des zones du site :</h2>
-
-    <ul class="zone_info">
-      <li *ngFor="let zone of selectedSite?.zones" class="zone_detail">
-        <p>{{ zone.name }} [{{ zone.acronyme }}]</p>
-        <p>{{ zone.posts.length }} postes</p>
-      </li>
-    </ul>
-  </div>
-
-  <div
-    class="post_list"
-    *ngIf="
-      selectedSite &&
-      selectedZone &&
-      !selectedPost &&
-      (!startedDate || !endingDate)
-    "
-  >
-    <h2>Liste des bureaux de la zone:</h2>
-
-    <ul class="post_info">
-      <li *ngFor="let post of selectedZone?.posts" class="post_detail">
-        <p>{{ post.code }}</p>
-      </li>
-    </ul>
-  </div>
-
-  <div *ngIf="selectedSite && selectedZone && startedDate && endingDate">
-    <app-calendrier
-      [selectedSite]="selectedSite"
-      [selectedZone]="selectedZone"
-      [selectedPost]="selectedPost"
-      [startedDate]="startedDate"
-      [endingDate]="endingDate"
-    ></app-calendrier>
-  </div>
-</section>
+  </section>
+</div>

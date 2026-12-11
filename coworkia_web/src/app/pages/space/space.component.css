@@ -1,5 +1,10 @@
 .consult_container {
   display: flex;
+  flex-direction: column;
+}
+
+.filter_container {
+  display: flex;
   gap: 2em;
 }
 
@@ -38,7 +43,7 @@
 .post_info {
   display: flex;
   flex-wrap: wrap;
-  justify-content: start;
+  justify-content: space-around;
   gap: 1em;
 }
 
@@ -49,8 +54,48 @@
   border-radius: var(--radius);
   max-width: fit-content;
   min-width: 120px;
-  padding: 2em;
+  padding: 1em;
+  text-align: center;
 }
 
-.reservation_detail {
+@media screen and (min-width: 768px) {
+  .consult_container {
+    flex-direction: row;
+    margin: 1em;
+  }
+
+  .zone_info,
+  .post_info {
+    justify-content: start;
+  }
+
+  .zone_detail {
+    min-width: 140px;
+  }
+
+  .post_detail {
+    min-width: 110px;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .consult_container {
+    flex-direction: row;
+    gap: 3em;
+    margin: 3em 4em;
+  }
+
+  .filter_container,
+  .affichage_container {
+    margin: 0;
+  }
+
+  .zone_detail,
+  .post_detail {
+    padding: 2em;
+  }
+
+  .post_detail {
+    min-width: 120px;
+  }
 }

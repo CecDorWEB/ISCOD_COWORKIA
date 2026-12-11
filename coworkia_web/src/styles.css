@@ -94,7 +94,7 @@ nav {
 nav > a {
   display: flex;
   height: 100%;
-  padding: 1.5em 0.5em;
+  padding: 0.5em;
   border-bottom: 4px solid transparent;
   text-align: center;
 }
@@ -144,7 +144,7 @@ button:disabled {
 .banniere {
   display: flex;
   height: 10em;
-  padding: 1em 4em;
+  padding: 1em 2em;
   background-image: linear-gradient(black, white);
   background-image: url("../public/Banniere.png");
   background-repeat: no-repeat;
@@ -155,7 +155,7 @@ button:disabled {
 
 /*Section*/
 section {
-  margin: 1em 4em;
+  margin: 1em;
 }
 
 /* Tablette */
@@ -165,11 +165,20 @@ section {
     display: flex;
     flex-direction: row;
   }
+
+  /*Main*/
+  .banniere {
+    padding: 1em 4em;
+  }
 }
 
 @media (min-width: 1024px) {
   /*Header et Barre de navigation*/
   nav > a {
     padding: 1.5em 2em;
+  }
+
+  section {
+    margin: 1em 4em;
   }
 }
