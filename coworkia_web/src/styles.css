@@ -7,6 +7,8 @@
   --primary_color_light: #2c5282;
   --secondary_color: #71c9d5;
   --secondary_color_light: #83d6e0af;
+  --attention_color: #f08010;
+  --attentoin_color_dark: #c3701c;
 
   /*Text*/
   --principal_font: "Manrope", sans-serif;

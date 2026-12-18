@@ -2,11 +2,25 @@
   <h1>{{ title }}</h1>
 </div>
 <div class="consult_container">
-  <app-search-filter-panel
-    (sitesLoaded)="sites = $event"
-    (filtersChange)="onFiltersChange($event)"
-  ></app-search-filter-panel>
+  <div>
+    <app-search-filter-panel
+      (sitesLoaded)="sites = $event"
+      (filtersChange)="onFiltersChange($event)"
+    ></app-search-filter-panel>
 
+    <section class="legende">
+      <div class="legende_item">
+        <span class="disponible"></span>
+        <p>Disponible</p>
+      </div>
+      <div class="legende_item">
+        <span class="deja_reserve"
+          ><img src="lock.png" alt="Cadenas" class="deja_reserve_img"
+        /></span>
+        <p>Réservé</p>
+      </div>
+    </section>
+  </div>
   <section class="affichage_container">
     <div class="zone_list" *ngIf="selectedSite && !selectedZone">
       <h2>Liste des zones du site :</h2>

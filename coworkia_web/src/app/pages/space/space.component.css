@@ -33,6 +33,44 @@
   text-align: center;
 }
 
+.legende {
+  display: flex;
+  flex-direction: column;
+  padding: 2em;
+  border-radius: var(--radius);
+  gap: 1em;
+  border: 1px solid var(--primary_color);
+  background-color: var(--background_color_light);
+  width: 100%;
+  margin: 1em 0;
+}
+
+.legende_item {
+  display: flex;
+  flex-direction: row;
+  gap: 1em;
+  align-items: center;
+}
+
+.deja_reserve,
+.disponible {
+  text-align: center;
+  height: 30px;
+  border: 1px solid var(--primary_color_light);
+  border-radius: var(--radius);
+  width: 80px;
+  margin-top: 0.2em;
+}
+
+.disponible {
+  background-color: var(--secondary_color_light);
+}
+
+.deja_reserve_img {
+  padding-top: 0.2em;
+  max-height: 22px;
+}
+
 .calendrier_container {
   border-radius: var(--radius);
   padding: 1em 2em;
