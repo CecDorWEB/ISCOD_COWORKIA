@@ -5,10 +5,12 @@ import { Post } from '../../../models/post';
 import { NgFor, DatePipe } from '@angular/common';
 import { Reservation } from '../../../models/reservation';
 import { ReservationService } from '../../../services/reservation.service';
+import { FilterService } from '../../../services/filter.service';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-calendrier',
-  imports: [DatePipe, NgFor],
+  imports: [DatePipe, NgFor, RouterLink],
   templateUrl: './calendrier.component.html',
   styleUrl: './calendrier.component.css',
 })
@@ -21,7 +23,10 @@ export class CalendrierComponent {
 
   reservations: Reservation[] = [];
 
-  constructor(private reservationService: ReservationService) {}
+  constructor(
+    private reservationService: ReservationService,
+    private filterService: FilterService,
+  ) {}
 
   get datesBetween(): string[] {
     if (!this.startedDate || !this.endingDate) {
@@ -82,6 +87,17 @@ export class CalendrierComponent {
     return this.reservations.some(
       (reservation) =>
         reservation.postId === postId && reservation.reservationDay === day,
+    );
+  }
+
+  //Pour passage des filtres à la page de réservation
+  reserve(post: Post, date: string) {
+    this.filterService.setFilters(
+      this.selectedSite,
+      this.selectedZone,
+      post,
+      date,
+      date,
     );
   }
 }

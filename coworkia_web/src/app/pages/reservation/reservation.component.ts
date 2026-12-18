@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Site } from '../../models/site';
 import { Zone } from '../../models/zone';
 import { Post } from '../../models/post';
 import { SearchFilterPanelComponent } from '../Components/search-filter-panel/search-filter-panel.component';
+import { FilterService } from '../../services/filter.service';
 
 @Component({
   selector: 'app-reservation',
@@ -10,21 +11,31 @@ import { SearchFilterPanelComponent } from '../Components/search-filter-panel/se
   templateUrl: './reservation.component.html',
   styleUrl: './reservation.component.css',
 })
-export class ReservationComponent {
+export class ReservationComponent implements OnInit {
   title = 'Enregistrer une réservation';
 
   selectedSite?: Site;
   selectedZone?: Zone;
   selectedPost?: Post;
-  startedDate?: Date;
-  endingDate?: Date;
+  startedDate?: string;
+  endingDate?: string;
+
+  constructor(private filterService: FilterService) {}
+
+  ngOnInit() {
+    this.selectedSite = this.filterService.selectedSite();
+    this.selectedZone = this.filterService.selectedZone();
+    this.selectedPost = this.filterService.selectedPost();
+    this.startedDate = this.filterService.startedDate();
+    this.endingDate = this.filterService.endingDate();
+  }
 
   onFiltersChange(filters: {
     site?: Site;
     zone?: Zone;
     post?: Post;
-    startedDate?: Date;
-    endingDate?: Date;
+    startedDate?: string;
+    endingDate?: string;
   }): void {
     this.selectedSite = filters.site;
     this.selectedZone = filters.zone;

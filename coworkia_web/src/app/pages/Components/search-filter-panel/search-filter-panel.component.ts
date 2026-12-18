@@ -13,11 +13,11 @@ import { SpaceService } from '../../../services/space.service';
   styleUrl: './search-filter-panel.component.css',
 })
 export class SearchFilterPanelComponent {
-  selectedSite?: Site;
-  selectedZone?: Zone;
-  selectedPost?: Post;
-  startedDate?: Date;
-  endingDate?: Date;
+  @Input() selectedSite?: Site;
+  @Input() selectedZone?: Zone;
+  @Input() selectedPost?: Post;
+  @Input() startedDate?: Date;
+  @Input() endingDate?: Date;
 
   sites: Site[] = [];
 
@@ -27,7 +27,24 @@ export class SearchFilterPanelComponent {
     this.spaceService.getSites().subscribe({
       next: (data) => {
         this.sites = data;
-        console.log(data);
+
+        if (this.selectedSite) {
+          this.selectedSite = this.sites.find(
+            (site) => site.id === this.selectedSite?.id,
+          );
+
+          if (this.selectedZone) {
+            this.selectedZone = this.selectedSite?.zones?.find(
+              (zone) => zone.id === this.selectedZone?.id,
+            );
+          }
+
+          if (this.selectedPost) {
+            this.selectedPost = this.selectedZone?.posts?.find(
+              (post) => post.id === this.selectedPost?.id,
+            );
+          }
+        }
       },
       error: (err) => {
         console.error(err);
