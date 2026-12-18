@@ -11,4 +11,75 @@
     [startedDate]="startedDate"
     [endingDate]="endingDate"
   ></app-search-filter-panel>
+  <div class="reservation_pannel">
+    <h2>Information client</h2>
+
+    <h2>Récapitulatif de la réservation</h2>
+    <form class="reservation_form">
+      <div class="recap_section">
+        <div class="recap_item">
+          <h4><label>Date de début</label></h4>
+          <input
+            type="date"
+            id="start_date"
+            name="start_date"
+            readonly
+            value="{{ startedDate }}"
+          />
+        </div>
+        <div class="recap_item">
+          <h4><label>Heure de début</label></h4>
+          <input type="text" readonly value="08:00" />
+        </div>
+        <div class="recap_item">
+          <h4><label>Date de fin</label></h4>
+          <input
+            type="date"
+            id="end_date"
+            name="end_date"
+            readonly
+            value="{{ endingDate }}"
+          />
+        </div>
+        <div class="recap_item">
+          <h4><label>Heure de fin</label></h4>
+          <input type="text" readonly value="18:00" />
+        </div>
+      </div>
+
+      <div class="recap_section">
+        <div class="recap_item">
+          <h4><label>Espace</label></h4>
+          <input
+            type="text"
+            name="sites"
+            id="site-select"
+            readonly
+            value="{{ selectedSite?.name }}"
+          />
+        </div>
+        <div class="recap_item">
+          <h4><label>Salle</label></h4>
+          <input
+            type="text"
+            name="zones"
+            id="zone-select"
+            value="{{ selectedZone?.name }}"
+          />
+        </div>
+        <div class="recap_item">
+          <h4><label>Bureau</label></h4>
+          <input
+            type="text"
+            name="posts"
+            id="post-select"
+            value="{{ selectedPost?.code }}"
+          />
+        </div>
+      </div>
+    </form>
+    <button type="submit" class="action_btn">
+      Enregistrer la réservation <span class="deco_action_btn">&#10132;</span>
+    </button>
+  </div>
 </div>

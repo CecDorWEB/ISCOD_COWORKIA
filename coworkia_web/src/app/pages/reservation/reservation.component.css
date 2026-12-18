@@ -1,12 +1,59 @@
 .reservation_container {
   display: flex;
   flex-direction: column;
+  gap: 1em;
+}
+
+.reservation_pannel {
+  display: flex;
+  flex-direction: column;
+  padding: 2em;
+  border-radius: var(--radius);
+  gap: 1em;
+  border: 1px solid var(--primary_color);
+  background-color: var(--background_color_light);
+}
+
+.reservation_pannel > button {
+  margin: 1em auto 0 auto;
+}
+
+.reservation_form {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--primary_color);
+  padding: 1em;
+  border-radius: var(--radius);
+  gap: 1em;
+  background-color: var(--tree_color_light);
+}
+
+.recap_item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+.recap_section {
+  display: grid;
+  gap: 1em;
 }
 
 @media screen and (min-width: 768px) {
   .reservation_container {
     flex-direction: row;
     margin: 1em;
+    align-items: start;
+  }
+
+  .reservation_form {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+  }
+
+  .recap_section {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
   }
 }
 
