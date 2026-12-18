@@ -26,8 +26,8 @@ export class SpaceComponent implements OnInit {
   selectedSite?: Site;
   selectedZone?: Zone;
   selectedPost?: Post;
-  startedDate?: Date;
-  endingDate?: Date;
+  startedDate?: string;
+  endingDate?: string;
 
   sites: Site[] = [];
 
@@ -37,8 +37,8 @@ export class SpaceComponent implements OnInit {
     site?: Site;
     zone?: Zone;
     post?: Post;
-    startedDate?: Date;
-    endingDate?: Date;
+    startedDate?: string;
+    endingDate?: string;
   }): void {
     this.selectedSite = filters.site;
     this.selectedZone = filters.zone;

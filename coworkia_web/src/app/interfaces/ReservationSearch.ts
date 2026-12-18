@@ -1,6 +1,6 @@
 export interface ReservationSearch {
-  startingDate?: Date;
-  endingDate?: Date;
+  startingDate?: string;
+  endingDate?: string;
   siteId?: number;
   zoneId?: number;
   postId?: number | null;

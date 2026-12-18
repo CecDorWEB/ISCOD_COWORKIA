@@ -18,8 +18,8 @@ export class CalendrierComponent {
   @Input() selectedSite?: Site;
   @Input() selectedZone?: Zone;
   @Input() selectedPost?: Post;
-  @Input() startedDate?: Date;
-  @Input() endingDate?: Date;
+  @Input() startedDate?: string;
+  @Input() endingDate?: string;
 
   reservations: Reservation[] = [];
 

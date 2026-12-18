@@ -16,8 +16,8 @@ export class SearchFilterPanelComponent {
   @Input() selectedSite?: Site;
   @Input() selectedZone?: Zone;
   @Input() selectedPost?: Post;
-  @Input() startedDate?: Date;
-  @Input() endingDate?: Date;
+  @Input() startedDate?: string;
+  @Input() endingDate?: string;
 
   sites: Site[] = [];
 
@@ -52,23 +52,6 @@ export class SearchFilterPanelComponent {
     });
   }
 
-  get datesBetween(): Date[] {
-    if (!this.startedDate || !this.endingDate) {
-      return [];
-    }
-
-    const dates: Date[] = [];
-    const current = new Date(this.startedDate);
-    const end = new Date(this.endingDate);
-
-    while (current <= end) {
-      dates.push(new Date(current));
-      current.setDate(current.getDate() + 1);
-    }
-
-    return dates;
-  }
-
   get displayedPosts(): Post[] {
     if (this.selectedPost) {
       return [this.selectedPost];
@@ -83,8 +66,8 @@ export class SearchFilterPanelComponent {
     site?: Site;
     zone?: Zone;
     post?: Post;
-    startedDate?: Date;
-    endingDate?: Date;
+    startedDate?: string;
+    endingDate?: string;
   }>();
 
   emitFilters(): void {

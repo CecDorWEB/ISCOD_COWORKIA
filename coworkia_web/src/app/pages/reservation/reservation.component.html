@@ -3,12 +3,12 @@
 </div>
 <div class="reservation_container">
   <app-search-filter-panel
+    (sitesLoaded)="sites = $event"
+    (filtersChange)="onFiltersChange($event)"
     [selectedSite]="selectedSite"
     [selectedZone]="selectedZone"
     [selectedPost]="selectedPost"
     [startedDate]="startedDate"
     [endingDate]="endingDate"
-    (sitesLoaded)="sites = $event"
-    (filtersChange)="onFiltersChange($event)"
   ></app-search-filter-panel>
 </div>
