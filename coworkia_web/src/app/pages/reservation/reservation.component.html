@@ -1,0 +1,9 @@
+<div class="banniere">
+  <h1>{{ title }}</h1>
+</div>
+<div class="reservation_container">
+  <app-search-filter-panel
+    (sitesLoaded)="sites = $event"
+    (filtersChange)="onFiltersChange($event)"
+  ></app-search-filter-panel>
+</div>

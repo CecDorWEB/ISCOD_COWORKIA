@@ -1,0 +1,30 @@
+.filter_container {
+  display: flex;
+  gap: 2em;
+}
+
+.selection_menu {
+  display: flex;
+  flex-direction: column;
+  padding: 2em;
+  border-radius: var(--radius);
+  gap: 1em;
+  border: 1px solid var(--primary_color);
+  background-color: var(--background_color_light);
+}
+
+.select_item select,
+.select_item select option,
+.select_item input {
+  font-family: var(--principal_font);
+  border-radius: var(--radius);
+  border: 1px solid var(--primary_color);
+  padding: 0.25em;
+  font-size: 1em;
+}
+
+@media screen and (min-width: 1024px) {
+  .filter_container {
+    margin: 0;
+  }
+}

@@ -3,34 +3,9 @@
   flex-direction: column;
 }
 
-.filter_container {
-  display: flex;
-  gap: 2em;
-}
-
-.selection_menu {
-  display: flex;
-  flex-direction: column;
-  padding: 2em;
-  border-radius: var(--radius);
-  gap: 1em;
-  border: 1px solid var(--primary_color);
-  background-color: var(--background_color_light);
-}
-
-.select_item select,
-.select_item select option,
-.select_item input {
-  font-family: var(--principal_font);
-  border-radius: var(--radius);
-  border: 1px solid var(--primary_color);
-  padding: 0.25em;
-  font-size: 1em;
-}
-
-.site_list ul {
+/* .site_list ul {
   padding-left: 2em;
-}
+} */
 
 .zone_list,
 .post_list {
@@ -92,7 +67,6 @@
     margin: 3em 4em;
   }
 
-  .filter_container,
   .affichage_container {
     margin: 0;
   }

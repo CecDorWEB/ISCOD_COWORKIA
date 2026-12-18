@@ -1,0 +1,66 @@
+<section class="filter_container">
+  <div class="selection_menu">
+    <div class="select_item">
+      <h3><label for="site-select">Choix du site :</label></h3>
+      <select
+        name="sites"
+        id="site-select"
+        [(ngModel)]="selectedSite"
+        (ngModelChange)="emitFilters()"
+      >
+        <option [ngValue]="undefined">--Veuillez choisir une option--</option>
+        <option *ngFor="let site of sites" [ngValue]="site">
+          {{ site.name }}
+        </option>
+      </select>
+    </div>
+    <div class="select_item">
+      <h3><label for="zone-select">Choisissez une zone :</label></h3>
+      <select
+        name="zones"
+        id="zone-select"
+        [(ngModel)]="selectedZone"
+        (ngModelChange)="emitFilters()"
+      >
+        <option [ngValue]="undefined">--Veuillez choisir une option--</option>
+        <option *ngFor="let zone of selectedSite?.zones" [ngValue]="zone">
+          {{ zone.name }}
+        </option>
+      </select>
+    </div>
+    <div class="select_item">
+      <h3><label for="post-select">Choisissez un bureau :</label></h3>
+      <select
+        name="posts"
+        id="post-select"
+        [(ngModel)]="selectedPost"
+        (ngModelChange)="emitFilters()"
+      >
+        <option [ngValue]="undefined">--Veuillez choisir une option--</option>
+        <option *ngFor="let post of selectedZone?.posts" [ngValue]="post">
+          {{ post.code }}
+        </option>
+      </select>
+    </div>
+    <div class="select_item">
+      <h3><label for="start_date">Date de début:</label></h3>
+      <input
+        type="date"
+        id="start_date"
+        name="start_date"
+        [(ngModel)]="startedDate"
+        (ngModelChange)="emitFilters()"
+      />
+    </div>
+    <div class="select_item">
+      <h3><label for="end_date">Date de fin:</label></h3>
+      <input
+        type="date"
+        id="end_date"
+        name="end_date"
+        [(ngModel)]="endingDate"
+        (ngModelChange)="emitFilters()"
+      />
+    </div>
+  </div>
+</section>
