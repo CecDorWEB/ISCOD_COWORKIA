@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.iscod.coworkia.controllers.DTO.InternalUserDTO;
 import com.iscod.coworkia.entities.InternalUser;
 import com.iscod.coworkia.services.InternalUserService;
 
@@ -26,6 +27,22 @@ public class InternalUserController {
 	@ResponseStatus(code = HttpStatus.OK)
 	public List<InternalUser> getAll(){
 		return userService.getList();
+	}
+	
+	@GetMapping("/dto")
+	@ResponseStatus(code = HttpStatus.OK)
+	public List<InternalUserDTO> getAllDTO(){
+		var result = userService.getList();
+		
+		return result.stream()
+		        .map(user -> new InternalUserDTO(
+		            user.getId(),
+		            user.getName(),
+		            user.getFirstname(),
+		            user.getEmail(),
+		            user.getRole().getName()
+		        ))
+		        .toList();
 	}
 	
 	@GetMapping("/{id}")
