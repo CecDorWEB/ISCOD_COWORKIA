@@ -5,10 +5,12 @@ import { Post } from '../../../models/post';
 import { NgFor, DatePipe } from '@angular/common';
 import { Reservation } from '../../../models/reservation';
 import { ReservationService } from '../../../services/reservation.service';
+import { FilterService } from '../../../services/filter.service';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-calendrier',
-  imports: [DatePipe, NgFor],
+  imports: [DatePipe, NgFor, RouterLink],
   templateUrl: './calendrier.component.html',
   styleUrl: './calendrier.component.css',
 })
@@ -16,12 +18,15 @@ export class CalendrierComponent {
   @Input() selectedSite?: Site;
   @Input() selectedZone?: Zone;
   @Input() selectedPost?: Post;
-  @Input() startedDate?: Date;
-  @Input() endingDate?: Date;
+  @Input() startedDate?: string;
+  @Input() endingDate?: string;
 
   reservations: Reservation[] = [];
 
-  constructor(private reservationService: ReservationService) {}
+  constructor(
+    private reservationService: ReservationService,
+    private filterService: FilterService,
+  ) {}
 
   get datesBetween(): string[] {
     if (!this.startedDate || !this.endingDate) {
@@ -56,7 +61,7 @@ export class CalendrierComponent {
     return this.selectedZone?.posts ?? [];
   }
 
-  ngOnInit(): void {
+  loadReservations(): void {
     const search = {
       startingDate: this.startedDate,
       endingDate: this.endingDate,
@@ -65,12 +70,9 @@ export class CalendrierComponent {
       postId: this.selectedPost?.id || null,
     };
 
-    console.log(search);
-
     this.reservationService.getReservationsByDate(search).subscribe({
       next: (data) => {
         this.reservations = data;
-        console.log(data);
       },
       error: (err) => {
         console.error(err);
@@ -78,10 +80,25 @@ export class CalendrierComponent {
     });
   }
 
+  ngOnInit(): void {
+    this.loadReservations();
+  }
+
   isReserved(postId: number, day: string): boolean {
     return this.reservations.some(
       (reservation) =>
         reservation.postId === postId && reservation.reservationDay === day,
+    );
+  }
+
+  //Pour passage des filtres à la page de réservation
+  reserve(post: Post, date: string) {
+    this.filterService.setFilters(
+      this.selectedSite,
+      this.selectedZone,
+      post,
+      date,
+      date,
     );
   }
 }

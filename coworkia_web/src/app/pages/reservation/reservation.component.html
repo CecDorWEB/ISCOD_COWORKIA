@@ -1,0 +1,216 @@
+<div class="banniere">
+  <h1>{{ title }}</h1>
+</div>
+<div class="reservation_container">
+  <app-search-filter-panel
+    (sitesLoaded)="sites = $event"
+    (filtersChange)="onFiltersChange($event)"
+    [selectedSite]="selectedSite"
+    [selectedZone]="selectedZone"
+    [selectedPost]="selectedPost"
+    [startedDate]="startedDate"
+    [endingDate]="endingDate"
+  ></app-search-filter-panel>
+  <div class="reservation_pannel">
+    <form
+      class="reservation_form"
+      #reservationForm="ngForm"
+      (ngSubmit)="saveReservation()"
+    >
+      <h2>Information client</h2>
+      <select
+        name="users"
+        id="user-select"
+        [(ngModel)]="selectedUser"
+        required
+        #userControl="ngModel"
+      >
+        <option [ngValue]="undefined">--Veuillez choisir une option--</option>
+        <option *ngFor="let user of users" [ngValue]="user">
+          {{ user.name }} {{ user.firstname }}
+        </option>
+      </select>
+      <p
+        *ngIf="
+          userControl.invalid &&
+          (userControl.touched || reservationForm.submitted)
+        "
+        class="form_error"
+      >
+        Veuillez sélectionner un client.
+      </p>
+      <p *ngIf="selectedUser">Email : {{ selectedUser.email }}</p>
+      <h2>Récapitulatif de la réservation</h2>
+      <div class="recap_container">
+        <div class="recap_section">
+          <div class="recap_item">
+            <h4>
+              <label
+                >Date de début
+                <span
+                  *ngIf="
+                    startDateControl.invalid &&
+                    (startDateControl.touched || reservationForm.submitted)
+                  "
+                  class="form_error"
+                >
+                  *
+                </span>
+              </label>
+            </h4>
+            <input
+              type="date"
+              id="start_date"
+              name="start_date"
+              readonly
+              [(ngModel)]="startedDate"
+              #startDateControl="ngModel"
+              required
+            />
+          </div>
+          <div class="recap_item">
+            <h4><label>Heure de début</label></h4>
+            <input type="text" readonly value="08:00" />
+          </div>
+          <div class="recap_item">
+            <h4>
+              <label
+                >Date de fin
+                <span
+                  *ngIf="
+                    endDateControl.invalid &&
+                    (endDateControl.touched || reservationForm.submitted)
+                  "
+                  class="form_error"
+                >
+                  *
+                </span>
+              </label>
+            </h4>
+            <input
+              type="date"
+              id="end_date"
+              name="end_date"
+              readonly
+              [(ngModel)]="endingDate"
+              #endDateControl="ngModel"
+              required
+            />
+          </div>
+          <div class="recap_item">
+            <h4><label>Heure de fin</label></h4>
+            <input type="text" readonly value="18:00" />
+          </div>
+        </div>
+        <div class="recap_section">
+          <div class="recap_item">
+            <h4>
+              <label>Espace</label>
+              <span
+                *ngIf="
+                  siteControl.invalid &&
+                  (siteControl.touched || reservationForm.submitted)
+                "
+                class="form_error"
+              >
+                *
+              </span>
+            </h4>
+            <input
+              type="text"
+              name="sites"
+              id="site-select"
+              readonly
+              [ngModel]="selectedSite?.name"
+              #siteControl="ngModel"
+              required
+            />
+          </div>
+          <div class="recap_item">
+            <h4>
+              <label>Salle</label>
+              <span
+                *ngIf="
+                  zoneControl.invalid &&
+                  (zoneControl.touched || reservationForm.submitted)
+                "
+                class="form_error"
+              >
+                *
+              </span>
+            </h4>
+            <input
+              type="text"
+              name="zones"
+              id="zone-select"
+              [ngModel]="selectedZone?.name"
+              #zoneControl="ngModel"
+              required
+            />
+          </div>
+          <div class="recap_item">
+            <h4>
+              <label>Bureau</label>
+              <span
+                *ngIf="
+                  postControl.invalid &&
+                  (postControl.touched || reservationForm.submitted)
+                "
+                class="form_error"
+              >
+                *
+              </span>
+            </h4>
+            <input
+              type="text"
+              name="posts"
+              id="post-select"
+              [ngModel]="selectedPost?.code"
+              #postControl="ngModel"
+              required
+              readonly
+            />
+          </div>
+        </div>
+      </div>
+      <div
+        class="calendrier_container"
+        *ngIf="
+          selectedSite &&
+          selectedZone &&
+          selectedPost &&
+          startedDate &&
+          endingDate &&
+          endingDate >= startedDate
+        "
+      >
+        <app-calendrier
+          [selectedSite]="selectedSite"
+          [selectedZone]="selectedZone"
+          [selectedPost]="selectedPost"
+          [startedDate]="startedDate"
+          [endingDate]="endingDate"
+        ></app-calendrier>
+      </div>
+      <p
+        *ngIf="
+          reservationForm.invalid && reservationForm.submitted && isDisponible
+        "
+        class="form_error"
+      >
+        Veuillez renseigner les champs manquants.
+      </p>
+      @if (isDisponible) {
+        <button type="submit" class="action_btn" [disabled]="!isDisponible">
+          Enregistrer la réservation
+          <span class="deco_action_btn">&#10132;</span>
+        </button>
+      } @else {
+        <p class="check_dispo">
+          Désolé, le bureau n'est pas disponible sur la période sélectionnée.
+          Veuillez choisir un autre bureau ou modifier les dates.
+        </p>
+      }
+    </form>
+  </div>
+</div>

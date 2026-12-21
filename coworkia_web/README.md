@@ -2,12 +2,20 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.7.
 
-## Development server
+# Init et installation
 
-To start a local development server, run:
+Après avoir cloné le repo git, installer les packages npm:
 
 ```bash
-ng serve
+npm install
+```
+
+## Development server
+
+Pour lancer le projet web :
+
+```bash
+ng serve --open
 ```
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
