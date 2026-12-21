@@ -49,6 +49,7 @@ export class ReservationComponent implements OnInit {
   ) {}
 
   users: User[] = [];
+  sites: Site[] = [];
 
   @ViewChild(CalendrierComponent)
   calendar?: CalendrierComponent;
@@ -87,8 +88,6 @@ export class ReservationComponent implements OnInit {
 
     this.checkDisponibility();
   }
-
-  sites: Site[] = [];
 
   checkDisponibility(): void {
     if (!this.startedDate || !this.endingDate || !this.selectedPost?.id) {

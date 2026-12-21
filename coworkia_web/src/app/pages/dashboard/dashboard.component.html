@@ -1,0 +1,56 @@
+<div class="banniere">
+  <h1>{{ title }}</h1>
+</div>
+<div class="dashboard_container">
+  <div class="dashboard_manager">
+    <app-search-filter-panel
+      [selectedSite]="selectedSite"
+      [startedDate]="startedDate"
+      [endingDate]="endingDate"
+      (filtersChange)="onFiltersChange($event)"
+    ></app-search-filter-panel>
+    <button class="action_btn" type="button" (click)="getReservation()">
+      Actualiser les résultats
+    </button>
+  </div>
+
+  <div class="resultat_container">
+    <div class="dashboard_chart">
+      <h2>Occupation des bureaux par jour :</h2>
+      <p>
+        Résultat d'occupation du site <strong>{{ selectedSite?.name }}</strong
+        >, zone <strong>{{ selectedZone?.name ?? "indéfinie" }}</strong
+        >, bureau <strong>{{ selectedPost?.code ?? "indéfini" }}</strong> du
+        <strong>{{ startedDate | date: "dd-MM-yyy" }}</strong> au
+        <strong>{{ endingDate | date: "dd-MM-yyy" }}</strong>
+        .
+      </p>
+      <canvas
+        class="graph"
+        baseChart
+        [data]="occupationChartData"
+        [type]="'line'"
+      >
+      </canvas>
+    </div>
+
+    <div class="dashboard_chart">
+      <h2>Réservations par zone</h2>
+      <p>
+        Nombre de réservation du site de
+        <strong>{{ selectedSite?.name }}</strong> par zone sur la période du
+        <strong>{{ startedDate | date: "dd-MM-yyy" }}</strong> au
+        <strong>{{ endingDate | date: "dd-MM-yyy" }}</strong
+        >.
+      </p>
+      <canvas
+        class="graph"
+        baseChart
+        [data]="zoneChartData"
+        [options]="zoneChartOptions"
+        [type]="'bar'"
+      >
+      </canvas>
+    </div>
+  </div>
+</div>
