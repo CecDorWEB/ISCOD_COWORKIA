@@ -73,7 +73,6 @@ export class CalendrierComponent {
     this.reservationService.getReservationsByDate(search).subscribe({
       next: (data) => {
         this.reservations = data;
-        console.log(data);
       },
       error: (err) => {
         console.error(err);

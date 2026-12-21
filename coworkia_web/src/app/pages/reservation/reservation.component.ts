@@ -7,7 +7,7 @@ import { FilterService } from '../../services/filter.service';
 import { UserService } from '../../services/user.service';
 import { ReservationService } from '../../services/reservation.service';
 import { User } from '../../models/user';
-import { Reservation } from '../../models/reservation';
+import { ReservationDTO } from '../../models/reservationDTO';
 import { FormsModule } from '@angular/forms';
 import { NgFor, NgIf } from '@angular/common';
 import { CalendrierComponent } from '../Components/calendrier/calendrier.component';
@@ -35,6 +35,8 @@ export class ReservationComponent implements OnInit {
   selectedUser?: User;
 
   isDisponible?: boolean = false;
+
+  reservationDTO?: ReservationDTO;
 
   constructor(
     private filterService: FilterService,
@@ -102,6 +104,33 @@ export class ReservationComponent implements OnInit {
       error: (err) => {
         this.isDisponible = false;
         console.error(err);
+      },
+    });
+  }
+
+  saveReservation(): void {
+    if (
+      !this.selectedUser ||
+      !this.startedDate ||
+      !this.endingDate ||
+      !this.selectedPost
+    ) {
+      return;
+    }
+
+    this.reservationDTO = {
+      startingDate: `${this.startedDate}T08:00:00`,
+      endingDate: `${this.endingDate}T18:00:00`,
+      postId: this.selectedPost?.id,
+      userId: this.selectedUser?.id,
+    };
+
+    this.reservationService.addReservation(this.reservationDTO).subscribe({
+      next: (id: number) => {
+        console.log("Réservation créée avec l'id :", id);
+      },
+      error: (err) => {
+        console.error('Erreur lors de la réservation :', err);
       },
     });
   }

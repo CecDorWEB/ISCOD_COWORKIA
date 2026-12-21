@@ -1,5 +1,3 @@
-import { Zone } from './zone';
-
 export interface Reservation {
   id: number;
   reservationDay: string;
