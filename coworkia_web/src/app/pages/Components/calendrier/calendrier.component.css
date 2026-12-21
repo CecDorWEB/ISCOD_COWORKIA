@@ -1,3 +1,11 @@
+.table-wrapper {
+  overflow-x: scroll;
+  scrollbar-width: thin;
+  padding: 1em 0;
+  width: 100%;
+  scrollbar-color: var(--primary_color) var(--light_color);
+}
+
 .reservation_table {
   font-family: var(--secondary_font);
   border-spacing: 0.3em 0.4em;

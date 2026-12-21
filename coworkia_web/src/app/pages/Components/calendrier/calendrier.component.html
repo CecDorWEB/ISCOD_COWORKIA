@@ -3,26 +3,28 @@
   {{ endingDate | date: "dd/MM/yyyy" }}
 </h2>
 
-<table class="reservation_table">
-  <tr>
-    <td>&nbsp;</td>
-    <th *ngFor="let date of datesBetween" class="ordonnee">
-      {{ date | date: "dd/MM" }}
-    </th>
-  </tr>
-  <tr *ngFor="let post of displayedPosts">
-    <th class="abscisse" id="{{ post.id }}">{{ post.code }}</th>
-    <td *ngFor="let date of datesBetween" class="reservation_detail">
-      @if (isReserved(post.id, date)) {
-        <img src="lock.png" alt="Cadenas" class="deja_reserve" />
-      } @else {
-        <a
-          routerLink="/reservation"
-          class="disponible"
-          (click)="reserve(post, date)"
-          >Réserver</a
-        >
-      }
-    </td>
-  </tr>
-</table>
+<div class="table-wrapper">
+  <table class="reservation_table">
+    <tr>
+      <td>&nbsp;</td>
+      <th *ngFor="let date of datesBetween" class="ordonnee">
+        {{ date | date: "dd/MM" }}
+      </th>
+    </tr>
+    <tr *ngFor="let post of displayedPosts">
+      <th class="abscisse" id="{{ post.id }}">{{ post.code }}</th>
+      <td *ngFor="let date of datesBetween" class="reservation_detail">
+        @if (isReserved(post.id, date)) {
+          <img src="lock.png" alt="Cadenas" class="deja_reserve" />
+        } @else {
+          <a
+            routerLink="/reservation"
+            class="disponible"
+            (click)="reserve(post, date)"
+            >Réserver</a
+          >
+        }
+      </td>
+    </tr>
+  </table>
+</div>

@@ -1,11 +1,14 @@
+.affichage_container {
+  width: 100%;
+}
 .consult_container {
   display: flex;
   flex-direction: column;
 }
 
-/* .site_list ul {
-  padding-left: 2em;
-} */
+.calendrier_container {
+  width: 80%;
+}
 
 .zone_list,
 .post_list {

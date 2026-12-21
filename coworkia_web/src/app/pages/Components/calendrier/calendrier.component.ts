@@ -70,8 +70,6 @@ export class CalendrierComponent {
       postId: this.selectedPost?.id || null,
     };
 
-    console.log(search);
-
     this.reservationService.getReservationsByDate(search).subscribe({
       next: (data) => {
         this.reservations = data;

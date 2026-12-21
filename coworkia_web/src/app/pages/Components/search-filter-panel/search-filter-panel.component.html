@@ -35,7 +35,7 @@
       [(ngModel)]="selectedPost"
       (ngModelChange)="emitFilters()"
     >
-      <option [ngValue]="undefined">--Veuillez choisir une option--</option>
+      <option [ngValue]="undefined">--Tous les bureaux--</option>
       <option *ngFor="let post of selectedZone?.posts" [ngValue]="post">
         {{ post.code }}
       </option>

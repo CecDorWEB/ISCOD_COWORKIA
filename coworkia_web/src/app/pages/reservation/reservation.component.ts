@@ -5,13 +5,22 @@ import { Post } from '../../models/post';
 import { SearchFilterPanelComponent } from '../Components/search-filter-panel/search-filter-panel.component';
 import { FilterService } from '../../services/filter.service';
 import { UserService } from '../../services/user.service';
+import { ReservationService } from '../../services/reservation.service';
 import { User } from '../../models/user';
+import { Reservation } from '../../models/reservation';
 import { FormsModule } from '@angular/forms';
 import { NgFor, NgIf } from '@angular/common';
+import { CalendrierComponent } from '../Components/calendrier/calendrier.component';
 
 @Component({
   selector: 'app-reservation',
-  imports: [SearchFilterPanelComponent, FormsModule, NgFor, NgIf],
+  imports: [
+    SearchFilterPanelComponent,
+    CalendrierComponent,
+    FormsModule,
+    NgFor,
+    NgIf,
+  ],
   templateUrl: './reservation.component.html',
   styleUrl: './reservation.component.css',
 })
@@ -25,9 +34,12 @@ export class ReservationComponent implements OnInit {
   endingDate?: string;
   selectedUser?: User;
 
+  isDisponible?: boolean = false;
+
   constructor(
     private filterService: FilterService,
     private userService: UserService,
+    private reservationService: ReservationService,
   ) {}
 
   users: User[] = [];
@@ -47,6 +59,8 @@ export class ReservationComponent implements OnInit {
         console.error(err);
       },
     });
+
+    this.checkDisponibility();
   }
 
   onFiltersChange(filters: {
@@ -61,7 +75,34 @@ export class ReservationComponent implements OnInit {
     this.selectedPost = filters.post;
     this.startedDate = filters.startedDate;
     this.endingDate = filters.endingDate;
+
+    this.checkDisponibility();
   }
 
   sites: Site[] = [];
+
+  checkDisponibility(): void {
+    if (!this.startedDate || !this.endingDate || !this.selectedPost?.id) {
+      this.isDisponible = true;
+      return;
+    }
+
+    const search = {
+      startingDate: this.startedDate,
+      endingDate: this.endingDate,
+      siteId: this.selectedSite?.id,
+      zoneId: this.selectedZone?.id,
+      postId: this.selectedPost.id,
+    };
+
+    this.reservationService.getReservationsByDate(search).subscribe({
+      next: (data) => {
+        this.isDisponible = data.length === 0;
+      },
+      error: (err) => {
+        this.isDisponible = false;
+        console.error(err);
+      },
+    });
+  }
 }

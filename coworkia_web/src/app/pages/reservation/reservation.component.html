@@ -84,8 +84,34 @@
         </div>
       </div>
     </form>
-    <button type="submit" class="action_btn">
-      Enregistrer la réservation <span class="deco_action_btn">&#10132;</span>
-    </button>
+    <div
+      class="calendrier_container"
+      *ngIf="
+        selectedSite &&
+        selectedZone &&
+        selectedPost &&
+        startedDate &&
+        endingDate &&
+        endingDate >= startedDate
+      "
+    >
+      <app-calendrier
+        [selectedSite]="selectedSite"
+        [selectedZone]="selectedZone"
+        [selectedPost]="selectedPost"
+        [startedDate]="startedDate"
+        [endingDate]="endingDate"
+      ></app-calendrier>
+    </div>
+    @if (isDisponible) {
+      <button type="submit" class="action_btn">
+        Enregistrer la réservation <span class="deco_action_btn">&#10132;</span>
+      </button>
+    } @else {
+      <p class="check_dispo">
+        Désolé, le bureau n'est pas disponible sur la période sélectionnée.
+        Veuillez choisir un autre bureau ou modifier les dates.
+      </p>
+    }
   </div>
 </div>
