@@ -61,7 +61,7 @@ export class CalendrierComponent {
     return this.selectedZone?.posts ?? [];
   }
 
-  ngOnInit(): void {
+  loadReservations(): void {
     const search = {
       startingDate: this.startedDate,
       endingDate: this.endingDate,
@@ -78,6 +78,10 @@ export class CalendrierComponent {
         console.error(err);
       },
     });
+  }
+
+  ngOnInit(): void {
+    this.loadReservations();
   }
 
   isReserved(postId: number, day: string): boolean {

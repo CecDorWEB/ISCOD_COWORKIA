@@ -1,3 +1,5 @@
+@import "ngx-toastr/toastr";
+
 :root {
   /*Colors*/
   --background_color: #f3f0eb;
@@ -122,6 +124,20 @@ input {
   border: 1px solid var(--primary_color);
   padding: 0.25em;
   font-size: 1em;
+}
+
+/*Toast*/
+.toast-container .ngx-toastr {
+  border-radius: 12px;
+  padding: 18px 22px 18px 55px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  font-size: 16px;
+  font-family: var(--principal_font);
+  margin: 6em;
+}
+
+.toast-container .toast-success {
+  background-color: #3ca341;
 }
 
 /*Footer*/

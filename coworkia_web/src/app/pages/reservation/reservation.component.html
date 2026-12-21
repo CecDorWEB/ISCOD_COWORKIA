@@ -193,10 +193,12 @@
         ></app-calendrier>
       </div>
       <p
-        *ngIf="reservationForm.invalid && reservationForm.submitted"
+        *ngIf="
+          reservationForm.invalid && reservationForm.submitted && isDisponible
+        "
         class="form_error"
       >
-        Veuillez sélectionner les champs dans le formulaire de sélection.
+        Veuillez renseigner les champs manquants.
       </p>
       @if (isDisponible) {
         <button type="submit" class="action_btn" [disabled]="!isDisponible">

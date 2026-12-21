@@ -59,6 +59,12 @@
       name="end_date"
       [(ngModel)]="endingDate"
       (ngModelChange)="emitFilters()"
+      [min]="startedDate"
     />
   </div>
+  @if (startedDate && endingDate && endingDate < startedDate) {
+    <small class="error">
+      La date de fin ne peut pas être antérieure à la date de début.
+    </small>
+  }
 </div>

@@ -1,16 +1,19 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
+
 import { Site } from '../../models/site';
 import { Zone } from '../../models/zone';
 import { Post } from '../../models/post';
-import { SearchFilterPanelComponent } from '../Components/search-filter-panel/search-filter-panel.component';
-import { FilterService } from '../../services/filter.service';
-import { UserService } from '../../services/user.service';
-import { ReservationService } from '../../services/reservation.service';
 import { User } from '../../models/user';
 import { ReservationDTO } from '../../models/reservationDTO';
 import { FormsModule } from '@angular/forms';
 import { NgFor, NgIf } from '@angular/common';
+import { SearchFilterPanelComponent } from '../Components/search-filter-panel/search-filter-panel.component';
 import { CalendrierComponent } from '../Components/calendrier/calendrier.component';
+
+import { FilterService } from '../../services/filter.service';
+import { UserService } from '../../services/user.service';
+import { ReservationService } from '../../services/reservation.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-reservation',
@@ -42,9 +45,13 @@ export class ReservationComponent implements OnInit {
     private filterService: FilterService,
     private userService: UserService,
     private reservationService: ReservationService,
+    private toastr: ToastrService,
   ) {}
 
   users: User[] = [];
+
+  @ViewChild(CalendrierComponent)
+  calendar?: CalendrierComponent;
 
   ngOnInit(): void {
     this.selectedSite = this.filterService.selectedSite();
@@ -108,12 +115,19 @@ export class ReservationComponent implements OnInit {
     });
   }
 
+  refreshReservation(): void {
+    this.isDisponible = false;
+    this.checkDisponibility();
+    this.calendar?.loadReservations();
+  }
+
   saveReservation(): void {
     if (
       !this.selectedUser ||
       !this.startedDate ||
       !this.endingDate ||
-      !this.selectedPost
+      !this.selectedPost ||
+      this.endingDate < this.startedDate
     ) {
       return;
     }
@@ -127,10 +141,18 @@ export class ReservationComponent implements OnInit {
 
     this.reservationService.addReservation(this.reservationDTO).subscribe({
       next: (id: number) => {
-        console.log("Réservation créée avec l'id :", id);
+        this.toastr.success(
+          'Votre réservation a été enregistrée avec succès.',
+          'Réservation confirmée !',
+        );
+        this.refreshReservation();
       },
       error: (err) => {
         console.error('Erreur lors de la réservation :', err);
+        this.toastr.error(
+          "Une erreur est survenue lors de l'enregistrement.",
+          'Erreur de réservation',
+        );
       },
     });
   }

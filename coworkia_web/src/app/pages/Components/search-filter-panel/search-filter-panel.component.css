@@ -8,6 +8,11 @@
   background-color: var(--background_color_light);
 }
 
+.error {
+  color: red;
+  font-family: var(--secondary_font);
+}
+
 @media screen and (min-width: 1024px) {
   .filter_container {
     margin: 0;

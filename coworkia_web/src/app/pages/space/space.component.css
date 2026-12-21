@@ -7,6 +7,13 @@
 }
 
 .calendrier_container {
+  border-radius: var(--radius);
+  padding: 1em 2em;
+  background-color: var(--background_color_light);
+  border: var(--border);
+}
+
+.calendrier_container {
   width: 80%;
 }
 
@@ -72,13 +79,6 @@
 .deja_reserve_img {
   padding-top: 0.2em;
   max-height: 22px;
-}
-
-.calendrier_container {
-  border-radius: var(--radius);
-  padding: 1em 2em;
-  background-color: var(--background_color_light);
-  border: var(--border);
 }
 
 @media screen and (min-width: 768px) {
