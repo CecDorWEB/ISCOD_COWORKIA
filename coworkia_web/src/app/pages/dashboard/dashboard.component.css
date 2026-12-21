@@ -1,0 +1,57 @@
+.dashboard_container {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 1em;
+  padding: 1em;
+}
+
+.resultat_container {
+  display: flex;
+  flex-direction: column;
+  padding: 1em;
+  gap: 1em;
+}
+
+.dashboard_manager {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1em;
+  padding: 1em;
+}
+
+.dashboard_chart {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  border-radius: var(--radius);
+  padding: 1em 2em;
+  background-color: var(--background_color_light);
+  border: var(--border);
+}
+
+.recap_resultat {
+  display: flex;
+}
+
+.graph {
+  border-radius: var(--radius);
+  background-color: white;
+  border: var(--border);
+}
+
+@media screen and (min-width: 768px) {
+  .dashboard_container {
+    flex-direction: row;
+    margin: 1em;
+    align-items: start;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .reservation_container {
+    gap: 3em;
+    margin: 3em 4em;
+  }
+}
