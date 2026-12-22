@@ -5,6 +5,7 @@ import com.iscod.coworkia.services.ReservationService;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
@@ -65,44 +66,27 @@ public class DataInitializer implements CommandLineRunner {
         List<Post> posts = postController.getAll();
         List<InternalUser> users = userController.getAll();
         
-     // Réservation 1
-        Reservation reservation1 = new Reservation();
-        reservation1.setStartingDateTime(LocalDateTime.of(2026, 11, 26, 8, 0));
-        reservation1.setEndingDateTime(LocalDateTime.of(2026, 11, 27, 18, 0));
-        reservation1.setPost(posts.get(0));   
-        reservation1.setUser(users.get(2));      
-        reservationService.save(reservation1);
-
-        // Réservation 2
-        Reservation reservation2 = new Reservation();
-        reservation2.setStartingDateTime(LocalDateTime.of(2026, 12, 15, 8, 0));
-        reservation2.setEndingDateTime(LocalDateTime.of(2026, 12, 15, 18, 0));
-        reservation2.setPost(posts.get(0));      
-        reservation2.setUser(users.get(2));     
-        reservationService.save(reservation2);
-
-        // Réservation 3
-        Reservation reservation3 = new Reservation();
-        reservation3.setStartingDateTime(LocalDateTime.of(2026, 11, 26, 8, 0));
-        reservation3.setEndingDateTime(LocalDateTime.of(2026, 11, 26, 18, 0));
-        reservation3.setPost(posts.get(14));    
-        reservation3.setUser(users.get(2));      
-        reservationService.save(reservation3);
-
-        // Réservation 4
-        Reservation reservation4 = new Reservation();
-        reservation4.setStartingDateTime(LocalDateTime.of(2027, 1, 8, 8, 0));
-        reservation4.setEndingDateTime(LocalDateTime.of(2027, 1, 8, 18, 0));
-        reservation4.setPost(posts.get(20));     
-        reservation4.setUser(users.get(3));      
-        reservationService.save(reservation4);
-
-        // Réservation 5
-        Reservation reservation5 = new Reservation();
-        reservation5.setStartingDateTime(LocalDateTime.of(2026, 11, 30, 8, 0));
-        reservation5.setEndingDateTime(LocalDateTime.of(2026, 12, 4, 18, 0));
-        reservation5.setPost(posts.get(7));      
-        reservation5.setUser(users.get(3));      
-        reservationService.save(reservation5);
+        //Création réservation aléatoire : 
+        
+        int [] nbReservation = {15, 12, 31, 20};
+        int [] mois = {12,1,2,3};
+        
+        for (int i = 0; i < 4; i++) {
+        	int nbReservationACréer = nbReservation[i];
+        	int moisResa = mois[i];
+        	int anneeResa = moisResa == 12 ? 2026 : 2027;
+        	
+        	for (int j=1; j<= nbReservationACréer ;j++) {
+        		int jourDebut = ThreadLocalRandom.current().nextInt(1, 16);
+            	int jourFin = moisResa == 2 ? ThreadLocalRandom.current().nextInt(16, 28) : ThreadLocalRandom.current().nextInt(16, 31);
+            	
+            	Reservation reservation = new Reservation();
+	        	reservation.setStartingDateTime(LocalDateTime.of(anneeResa, moisResa, jourDebut, 8, 0));
+	            reservation.setEndingDateTime(LocalDateTime.of(anneeResa, moisResa, jourFin, 18, 0));
+	            reservation.setPost(posts.get(ThreadLocalRandom.current().nextInt(0, 99)));   
+	            reservation.setUser(users.get(ThreadLocalRandom.current().nextInt(0, 3)));      
+	            reservationService.save(reservation);
+        	}
+        }
     }
 }

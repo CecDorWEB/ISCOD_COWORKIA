@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import com.iscod.coworkia.entities.Zone;
@@ -33,6 +33,7 @@ public class ZoneController {
 	}
 	
 	@PostMapping("")
+	@PreAuthorize("hasRole('ADMIN')")
 	@ResponseStatus(code = HttpStatus.CREATED)
 	public Long saveZone(@RequestBody Zone zone) {
 		
@@ -42,6 +43,7 @@ public class ZoneController {
 	}
 	
 	@DeleteMapping("/{id}")
+	@PreAuthorize("hasRole('ADMIN')")
 	public void deleteZone(@PathVariable("id") Long id) {
 		
 		zoneService.getById(id);

@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -51,16 +52,15 @@ public class ReservationController {
 	
 	@PostMapping("/consult")
 	@ResponseStatus(code = HttpStatus.OK)
+	@PreAuthorize("hasRole('ADMIN')")
 	public List<ReservationDTO> getByDay(@RequestBody ReservationSearchDTO search){
 		return reservationService.getByDay(search);
 	}
 	
 	@PostMapping("")
 	@ResponseStatus(code = HttpStatus.CREATED)
+	@PreAuthorize("hasAnyRole('ADMIN','USER')")
 	public Long saveReservation(@RequestBody ReservationCreateDTO reservation) {
-		
-		System.out.println("ICi !!!!!!!!!!!!!" + reservation.getStartingDate());
-		System.out.println("!!!!!!!!!!!!ICi !!!!!!!!!!!!!" + reservation.getEndingDate());
 		
 		Post post = postService.getById(reservation.getPostId());
 		InternalUser user = internalUserService.getById(reservation.getUserId());
@@ -81,6 +81,7 @@ public class ReservationController {
 	}
 	
 	@DeleteMapping("/{id}")
+	@PreAuthorize("hasAnyRole('ADMIN','USER')")
 	public void deleteReservation(@PathVariable("id") Long id) {
 		
 		reservationService.getById(id);

@@ -24,26 +24,26 @@ INSERT INTO Internal_user (name,firstname,email,password,role_id) VALUES
 		'Dorange',
 		'Cecile',
 		'dorange.cecile@coworkia.fr',
-		'admin',
+		'$2a$10$OuoyVYMu/1QXKHUxjhHjte4I4AlDwW3pASEhvp.rMQOpEYs7Lhe5e',
 		1
 	),
 	(
 		'Chiffres',
 		'Terry',
 		'chiffres.terry@coworkia.fr',
-		'compta',
+		'$2a$10$2pTc.jIfkwIwEUFqqU4Qfupethbhx.fFdd5EF.BoA332W7y.mv.Ia',
 		3
 	),
 	(	'Inette',
 		'Bob',
 		'bob.inette@iscod.fr',
-		'user',
+		'$2a$10$Uaalmazd4yXDiaFGdKJnPuAm2tTNLr4HDYwd8zqa5Vw.9xPWhhOA6',
 		2
 	),
 	(	'Clonna',
 		'Georges',
 		'geo.ina@nespresto.fr',
-		'user',
+		'$2a$10$Uaalmazd4yXDiaFGdKJnPuAm2tTNLr4HDYwd8zqa5Vw.9xPWhhOA6',
 		2
 	);
 	
