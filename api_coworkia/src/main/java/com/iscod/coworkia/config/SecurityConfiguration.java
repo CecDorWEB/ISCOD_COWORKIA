@@ -21,6 +21,8 @@ import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
+import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.CorsConfiguration;
@@ -54,6 +56,23 @@ public class SecurityConfiguration {
 	}
 	
 	@Bean
+	JwtAuthenticationConverter jwtAuthenticationConverter() {
+
+	    JwtGrantedAuthoritiesConverter authoritiesConverter =
+	            new JwtGrantedAuthoritiesConverter();
+
+	    authoritiesConverter.setAuthorityPrefix("");
+	    authoritiesConverter.setAuthoritiesClaimName("scope");
+
+	    JwtAuthenticationConverter jwtConverter =
+	            new JwtAuthenticationConverter();
+
+	    jwtConverter.setJwtGrantedAuthoritiesConverter(authoritiesConverter);
+
+	    return jwtConverter;
+	}
+	
+	@Bean
 	SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 		
 		//Autorise l'application web à communiquer avec  l'API
@@ -69,12 +88,16 @@ public class SecurityConfiguration {
 		 //Gestion des accès avec et sans authentification
 		        .authorizeHttpRequests(auth -> {
 		            auth.requestMatchers("/api/public/**").permitAll();
-		            auth.requestMatchers("/api/users/**").hasAuthority("SCOPE_ROLE_ADMIN");
-		            auth.requestMatchers("/api/roles/**").hasAuthority("SCOPE_ROLE_ADMIN");
+		            auth.requestMatchers("/api/users/**").hasRole("ADMIN");
+		            auth.requestMatchers("/api/roles/**").hasRole("ADMIN");
 		            auth.anyRequest().authenticated();
 		        })
-		        .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()))
-		        .httpBasic(Customizer.withDefaults()).build();
+		        .httpBasic(Customizer.withDefaults())
+		        .oauth2ResourceServer(oauth2 -> oauth2.jwt(jwt ->
+		        jwt.jwtAuthenticationConverter(jwtAuthenticationConverter())
+		        ))
+		        .build()
+		        ;
 	}
 	
 	@Bean
