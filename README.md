@@ -22,9 +22,6 @@ Ajouter les variables suivantes :
         [Convert]::ToBase64String($bytes)
         **La clé s'affiche **
     Attention : la clé doit rester confidentielle et ne doit pas être enregistrée dans Git.
-
-    Pour décoder le base64 : Dans le fichier SecurityConfiguration ajouter:
-    byte[] keyBytes = Base64.getDecoder().decode(key);
     
 Appliquer les modifications puis lancer l'application.
 Cette configuration permet de ne pas stocker les identifiants directement dans le fichier application.properties.
