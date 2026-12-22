@@ -56,10 +56,6 @@
   text-align: center;
 }
 
-.form_error {
-  color: red;
-}
-
 @media screen and (min-width: 768px) {
   .reservation_container {
     flex-direction: row;

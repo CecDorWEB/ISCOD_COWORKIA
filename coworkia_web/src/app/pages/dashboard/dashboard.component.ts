@@ -21,7 +21,7 @@ import { BaseChartDirective } from 'ng2-charts';
   styleUrl: './dashboard.component.css',
 })
 export class DashboardComponent {
-  title = 'Tableau de bords';
+  title = 'Tableaux de bords';
 
   selectedSite?: Site;
   selectedZone?: Zone;

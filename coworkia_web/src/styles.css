@@ -88,7 +88,7 @@ header {
   background-color: var(--primary_color);
   justify-content: space-between;
   align-items: center;
-  padding: 0em 2em;
+  padding-left: 2em;
   color: var(--background_color_light);
 }
 
@@ -104,7 +104,7 @@ nav {
 nav > a {
   display: flex;
   height: 100%;
-  padding: 0.5em;
+  --padding: 0.5em;
   border-bottom: 4px solid transparent;
   text-align: center;
 }
@@ -124,6 +124,10 @@ input {
   border: 1px solid var(--primary_color);
   padding: 0.25em;
   font-size: 1em;
+}
+
+.form_error {
+  color: red;
 }
 
 /*Toast*/
@@ -171,12 +175,12 @@ footer p {
   font-size: 1.2rem;
   width: fit-content;
   padding: 1em 1.2em 1em 1.2em;
+  border: 1px solid var(--primary_color);
 }
 
 .action_btn:hover {
   background-color: var(--secondary_color);
   color: black;
-  border: 1px solid var(--primary_color);
 }
 
 .action_btn:hover .deco_action_btn {

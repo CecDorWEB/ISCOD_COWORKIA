@@ -1,1 +1,64 @@
-<p>login works!</p>
+<div class="banniere">
+  <h1>{{ title }}</h1>
+</div>
+<div class="login_form_container">
+  <p>Veuillez compléter vos informations de connexion :</p>
+  <form class="login_form" #loginForm="ngForm" (ngSubmit)="logIn()">
+    <div class="input_item">
+      <label
+        ><h4>
+          Identifiant
+          <span
+            *ngIf="
+              emailControl.invalid &&
+              (emailControl.touched || loginForm.submitted)
+            "
+            class="form_error"
+          >
+            *
+          </span>
+        </h4>
+      </label>
+      <input
+        type="email"
+        id="identifiant"
+        name="identifiant"
+        [(ngModel)]="email"
+        #emailControl="ngModel"
+        required
+        email
+      />
+    </div>
+    @if (emailControl.hasError("email") && emailControl.touched) {
+      <p class="form_error">Le format de l'adresse e-mail est invalide.</p>
+    }
+    <div class="input_item">
+      <label
+        ><h4>
+          Mot de passe
+          <span
+            *ngIf="
+              passwordControl.invalid &&
+              (passwordControl.touched || loginForm.submitted)
+            "
+            class="form_error"
+          >
+            *
+          </span>
+        </h4>
+      </label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        [(ngModel)]="password"
+        #passwordControl="ngModel"
+        required
+      />
+    </div>
+    <p *ngIf="loginForm.invalid && loginForm.submitted" class="form_error">
+      Identifiant ou mot de passe erroné.
+    </p>
+    <button type="submit" class="action_btn">Se connecter</button>
+  </form>
+</div>
