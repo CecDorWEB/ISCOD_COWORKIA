@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgIf } from '@angular/common';
 import { LoginInfo } from '../../models/loginInfo';
-import { UserService } from '../../services/user.service';
+import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
 
 @Component({
@@ -22,7 +22,7 @@ export class LoginComponent {
   errorMessage: string = '';
 
   constructor(
-    private userService: UserService,
+    private authService: AuthService,
     private router: Router,
   ) {}
 
@@ -37,10 +37,9 @@ export class LoginComponent {
       password: this.password,
     };
 
-    this.userService.getToken(this.login).subscribe({
+    this.authService.getToken(this.login).subscribe({
       next: (response) => {
-        sessionStorage.setItem('token', response.token);
-        sessionStorage.setItem('role', response.role);
+        this.authService.setTokenRole(response.token, response.role);
 
         console.log(
           'Utilisateur connecté :',

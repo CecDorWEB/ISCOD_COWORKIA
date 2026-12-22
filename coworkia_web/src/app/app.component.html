@@ -1,13 +1,25 @@
 <header>
   <img src="Logo_blanc_complet.png" />
   <nav>
-    <a routerLink="/">Accueil</a>
-    <a routerLink="/spaces">Consulter les Sites</a>
-    <a href="/reservation">Réservations</a>
-    <a href="/dashboard">Tableau de bords</a>
+    @if (authService.isConnected()) {
+      <a routerLink="/">Accueil</a>
+      @if (
+        authService.getRole() === "ADMIN" || authService.getRole() === "USER"
+      ) {
+        <a routerLink="/spaces">Consulter les Sites</a>
+      }
+      @if (
+        authService.getRole() === "ADMIN" || authService.getRole() === "USER"
+      ) {
+        <a href="/reservation">Réservations</a>
+      }
+      @if (authService.getRole() === "ADMIN") {
+        <a routerLink="/dashboard">Tableau de bord</a>
+      }
+    }
   </nav>
   <nav>
-    @if (isConnected) {
+    @if (authService.isConnected()) {
       <a (click)="logOut()">Déconnexion</a>
     } @else {
       <a routerLink="/login">Connexion</a>

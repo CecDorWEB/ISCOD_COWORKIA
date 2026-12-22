@@ -1,6 +1,7 @@
 package com.iscod.coworkia.entities.DTO;
 
-public record LoginResponseDTO(String token,
+public record LoginResponseDTO(
+	String token,
     String name,
     String firstname,
     String email,

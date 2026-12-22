@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { Router } from '@angular/router';
+import { AuthService } from './services/auth.service';
 
 @Component({
   selector: 'app-root',
@@ -9,18 +10,16 @@ import { Router } from '@angular/router';
   styleUrl: './app.component.css',
 })
 export class AppComponent {
-  isConnected: boolean = false;
-
-  constructor(private router: Router) {}
-
-  ngOnInit(): void {
-    this.isConnected = !!sessionStorage.getItem('token');
-  }
+  constructor(
+    public authService: AuthService,
+    private router: Router,
+  ) {}
 
   logOut(): void {
-    sessionStorage.removeItem('token');
+    this.authService.logOut();
+
     sessionStorage.removeItem('role');
-    this.isConnected = false;
+
     this.router.navigate(['/']);
   }
 }
