@@ -1,4 +1,4 @@
-package com.iscod.coworkia.controllers.DTO;
+package com.iscod.coworkia.entities.DTO;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;

@@ -1,8 +1,8 @@
 import { User } from '../models/user';
 
 export interface ReservationDTO {
-  startingDate?: String;
-  endingDate?: String;
+  startingDate?: string;
+  endingDate?: string;
   postId?: number;
   userId?: number;
 }

@@ -7,8 +7,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Service;
 
-import com.iscod.coworkia.controllers.DTO.ReservationSearchDTO;
 import com.iscod.coworkia.entities.Reservation;
+import com.iscod.coworkia.entities.DTO.ReservationSearchDTO;
 import com.iscod.coworkia.repositories.ReservationRepository;
 import com.iscod.coworkia.services.DTO.ReservationDTO;
 

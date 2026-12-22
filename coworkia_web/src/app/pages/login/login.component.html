@@ -59,6 +59,9 @@
     <p *ngIf="loginForm.invalid && loginForm.submitted" class="form_error">
       Identifiant ou mot de passe erroné.
     </p>
+    <p *ngIf="errorMessage" class="form_error">
+      {{ errorMessage }}
+    </p>
     <button type="submit" class="action_btn">Se connecter</button>
   </form>
 </div>

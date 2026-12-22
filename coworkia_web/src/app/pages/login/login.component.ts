@@ -1,6 +1,9 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgIf } from '@angular/common';
+import { LoginInfo } from '../../models/loginInfo';
+import { UserService } from '../../services/user.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -11,20 +14,51 @@ import { NgIf } from '@angular/common';
 export class LoginComponent {
   title = 'Se connecter';
 
-  email?: String;
-  password?: String;
+  email?: string;
+  password?: string;
+
+  login?: LoginInfo;
+
+  errorMessage: string = '';
+
+  constructor(
+    private userService: UserService,
+    private router: Router,
+  ) {}
 
   logIn() {
     if (!this.email || !this.password) {
-      console.log('Informations manquantes');
+      this.errorMessage = 'Veuillez renseigner tous les champs.';
       return;
     }
 
-    console.log(
-      "Tentative de connexion pour l'utilisateur : email = " +
-        this.email +
-        ' et password : ' +
-        this.password,
-    );
+    this.login = {
+      identifiant: this.email,
+      password: this.password,
+    };
+
+    this.userService.getToken(this.login).subscribe({
+      next: (response) => {
+        sessionStorage.setItem('token', response.token);
+        sessionStorage.setItem('role', response.role);
+
+        console.log(
+          'Utilisateur connecté :',
+          response.firstname,
+          response.name,
+        );
+
+        console.log('Connexion réussie');
+        this.errorMessage = '';
+        this.router.navigate(['/']);
+      },
+      error: (error) => {
+        if (error.status === 401) {
+          this.errorMessage = 'Identifiant ou mot de passe incorrect.';
+        } else {
+          this.errorMessage = 'Une erreur est survenue. Veuillez réessayer.';
+        }
+      },
+    });
   }
 }

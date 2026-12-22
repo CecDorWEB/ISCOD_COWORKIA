@@ -1,4 +1,4 @@
-package com.iscod.coworkia.controllers.DTO;
+package com.iscod.coworkia.entities.DTO;
 
 public class InternalUserDTO {
 	

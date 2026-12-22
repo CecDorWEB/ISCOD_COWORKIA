@@ -6,7 +6,13 @@
     <a href="/reservation">Réservations</a>
     <a href="/dashboard">Tableau de bords</a>
   </nav>
-  <nav><a routerLink="/login">Connexion</a></nav>
+  <nav>
+    @if (isConnected) {
+      <a (click)="logOut()">Déconnexion</a>
+    } @else {
+      <a routerLink="/login">Connexion</a>
+    }
+  </nav>
 </header>
 <main>
   <router-outlet></router-outlet>
