@@ -13,19 +13,20 @@ Ajouter les variables suivantes :
   DB_USER=choisir_votre_identifiant
   DB_PASSWORD=choisir_votre_mot_de_passe
   JWT_SECRET = clé secrète utilisée pour signer et vérifier les jetons JWT.
-      # Instruction pour générer la clé JWT : 
-      La clé doit être générée aléatoirement et contenir au minimum 32 octets (256 bits) pour l'algorithme HS256.
-      Chaque installation peut utiliser sa propre clé. Il n'est pas nécessaire d'utiliser celle du développeur.
-      Exemple de génération d'une clé en base64 avec PowerShell :
-      ```bash
+  
+  ## Instruction pour générer la clé JWT : 
+  La clé doit être générée aléatoirement et contenir au minimum 32 octets (256 bits) pour l'algorithme HS256.
+  Chaque installation peut utiliser sa propre clé. Il n'est pas nécessaire d'utiliser celle du développeur.
+  Exemple de génération d'une clé en base64 avec PowerShell :
+  ```bash
         $bytes = New-Object byte[] 32
         [System.Security.Cryptography.RandomNumberGenerator]::Fill($bytes)
         $rng.GetBytes($bytes)
         $rng.Dispose()
         [Convert]::ToBase64String($bytes)
         **La clé s'affiche **
-        ```
-    Attention : la clé doit rester confidentielle et ne doit pas être enregistrée dans Git.
+ ```
+Attention : la clé doit rester confidentielle et ne doit pas être enregistrée dans Git.
     
 Appliquer les modifications puis lancer l'application.
 Cette configuration permet de ne pas stocker les identifiants directement dans le fichier application.properties.
