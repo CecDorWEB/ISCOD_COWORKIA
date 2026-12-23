@@ -13,10 +13,13 @@ Onglet Environment.
 
 Ajouter les variables suivantes :
   
-  DB_URL=jdbc:h2:mem:coworkia
-  DB_USER=choisir_votre_identifiant
-  DB_PASSWORD=choisir_votre_mot_de_passe
-  JWT_SECRET = clé secrète utilisée pour signer et vérifier les jetons JWT.
+###DB_URL=jdbc:h2:mem:coworkia
+
+DB_USER=choisir_votre_identifiant
+  
+DB_PASSWORD=choisir_votre_mot_de_passe
+  
+JWT_SECRET = clé secrète utilisée pour signer et vérifier les jetons JWT.
   
   ## Instruction pour générer la clé JWT : 
   La clé doit être générée aléatoirement et contenir au minimum 32 octets (256 bits) pour l'algorithme HS256.
