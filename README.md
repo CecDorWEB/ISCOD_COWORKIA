@@ -6,10 +6,13 @@ Avant de lancer le projet dans Eclipse :
 
 Ajouter les variables de configurations:
 Ouvrir Run > Run Configurations...
+
 Sélectionner la configuration Spring Boot de l'application.
+
 Onglet Environment.
 
 Ajouter les variables suivantes :
+  
   DB_URL=jdbc:h2:mem:coworkia
   DB_USER=choisir_votre_identifiant
   DB_PASSWORD=choisir_votre_mot_de_passe
@@ -18,6 +21,7 @@ Ajouter les variables suivantes :
   ## Instruction pour générer la clé JWT : 
   La clé doit être générée aléatoirement et contenir au minimum 32 octets (256 bits) pour l'algorithme HS256.
   Chaque installation peut utiliser sa propre clé. Il n'est pas nécessaire d'utiliser celle du développeur.
+  
   Exemple de génération d'une clé en base64 avec PowerShell :
   ```bash
         $bytes = New-Object byte[] 32
