@@ -16,13 +16,17 @@
       <td *ngFor="let date of datesBetween" class="reservation_detail">
         @if (isReserved(post.id, date)) {
           <img src="lock.png" alt="Cadenas" class="deja_reserve" />
-        } @else {
+        } @else if (
+          authService.getRole() === "ADMIN" || authService.getRole() === "USER"
+        ) {
           <a
             routerLink="/reservation"
             class="disponible"
             (click)="reserve(post, date)"
             >Réserver</a
           >
+        } @else {
+          <a class="non_autorise_disponible" aria-disabled="true">Réservé</a>
         }
       </td>
     </tr>

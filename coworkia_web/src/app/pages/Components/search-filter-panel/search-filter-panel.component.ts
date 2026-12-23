@@ -24,6 +24,7 @@ export class SearchFilterPanelComponent {
   constructor(private spaceService: SpaceService) {}
 
   ngOnInit(): void {
+    console.log('1- Je charge mon search filter pannel');
     this.spaceService.getSites().subscribe({
       next: (data) => {
         this.sites = data;

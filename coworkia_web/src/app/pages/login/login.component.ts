@@ -37,7 +37,7 @@ export class LoginComponent {
       password: this.password,
     };
 
-    this.authService.getToken(this.login).subscribe({
+    this.authService.getConnexion(this.login).subscribe({
       next: (response) => {
         this.authService.setTokenRole(response.token, response.role);
 

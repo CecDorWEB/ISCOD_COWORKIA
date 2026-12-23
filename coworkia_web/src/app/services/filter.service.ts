@@ -20,6 +20,7 @@ export class FilterService {
     start?: string,
     end?: string,
   ) {
+    console.log('FilterService - Modification des filtres');
     this.selectedSite.set(site);
     this.selectedZone.set(zone);
     this.selectedPost.set(post);

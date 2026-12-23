@@ -13,7 +13,7 @@ export class AuthService {
   private publicUrl = 'http://localhost:8080/api/public';
 
   constructor(private http: HttpClient) {}
-  getToken(login: LoginInfo): Observable<LoginResponseDTO> {
+  getConnexion(login: LoginInfo): Observable<LoginResponseDTO> {
     return this.http.post<LoginResponseDTO>(`${this.publicUrl}/login`, login);
   }
 
@@ -31,5 +31,9 @@ export class AuthService {
 
   getRole(): string | null {
     return sessionStorage.getItem('role');
+  }
+
+  getToken(): string | null {
+    return sessionStorage.getItem('token');
   }
 }

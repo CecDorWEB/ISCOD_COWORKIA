@@ -6,6 +6,7 @@ import { Zone } from '../../models/zone';
 import { Post } from '../../models/post';
 import { CalendrierComponent } from '../Components/calendrier/calendrier.component';
 import { SearchFilterPanelComponent } from '../Components/search-filter-panel/search-filter-panel.component';
+import { FilterService } from '../../services/filter.service';
 
 @Component({
   selector: 'app-space',
@@ -31,6 +32,8 @@ export class SpaceComponent implements OnInit {
 
   sites: Site[] = [];
 
+  constructor(private filterService: FilterService) {}
+
   ngOnInit(): void {}
 
   onFiltersChange(filters: {
@@ -40,11 +43,20 @@ export class SpaceComponent implements OnInit {
     startedDate?: string;
     endingDate?: string;
   }): void {
+    console.log('Parent - Filtres reçus', filters);
     this.selectedSite = filters.site;
     this.selectedZone = filters.zone;
     this.selectedPost = filters.post;
     this.startedDate = filters.startedDate;
     this.endingDate = filters.endingDate;
+
+    this.filterService.setFilters(
+      filters.site,
+      filters.zone,
+      filters.post,
+      filters.startedDate,
+      filters.endingDate,
+    );
   }
 
   get displayedPosts(): Post[] {

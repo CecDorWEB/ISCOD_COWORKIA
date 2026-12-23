@@ -4,7 +4,9 @@
     @if (authService.isConnected()) {
       <a routerLink="/">Accueil</a>
       @if (
-        authService.getRole() === "ADMIN" || authService.getRole() === "USER"
+        authService.getRole() === "ADMIN" ||
+        authService.getRole() === "USER" ||
+        authService.getRole() === "ACCOUNTANT"
       ) {
         <a routerLink="/spaces">Consulter les Sites</a>
       }

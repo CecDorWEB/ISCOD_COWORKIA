@@ -6,6 +6,7 @@
   width: 100%;
   scrollbar-color: var(--primary_color) var(--light_color);
   border: 1px solid var(--primary_color_light);
+  background-color: white;
 }
 
 .reservation_table {
@@ -44,7 +45,8 @@
   margin-top: 0.2em;
 }
 
-.disponible {
+.disponible,
+.non_autorise_disponible {
   font-family: var(--secondary_font);
   align-items: center;
   justify-content: center;
