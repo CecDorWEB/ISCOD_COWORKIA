@@ -28,6 +28,13 @@ INSERT INTO Internal_user (name,firstname,email,password,role_id) VALUES
 		1
 	),
 	(
+		'Iterol',
+		'Prof',
+		'prof.iterol@coworkia.fr',
+		'$2a$10$OuoyVYMu/1QXKHUxjhHjte4I4AlDwW3pASEhvp.rMQOpEYs7Lhe5e',
+		1
+	),
+	(
 		'Chiffres',
 		'Terry',
 		'chiffres.terry@coworkia.fr',

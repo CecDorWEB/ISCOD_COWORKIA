@@ -15,15 +15,15 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.iscod.coworkia.controllers.DTO.ReservationCreateDTO;
-import com.iscod.coworkia.controllers.DTO.ReservationSearchDTO;
 import com.iscod.coworkia.entities.InternalUser;
 import com.iscod.coworkia.entities.Post;
 import com.iscod.coworkia.entities.Reservation;
+import com.iscod.coworkia.entities.DTO.ReservationCreateDTO;
+import com.iscod.coworkia.entities.DTO.ReservationDTO;
+import com.iscod.coworkia.entities.DTO.ReservationSearchDTO;
 import com.iscod.coworkia.services.InternalUserService;
 import com.iscod.coworkia.services.PostService;
 import com.iscod.coworkia.services.ReservationService;
-import com.iscod.coworkia.services.DTO.ReservationDTO;
 
 @RestController
 @RequestMapping("/api/reservations")
@@ -52,7 +52,6 @@ public class ReservationController {
 	
 	@PostMapping("/consult")
 	@ResponseStatus(code = HttpStatus.OK)
-	@PreAuthorize("hasRole('ADMIN')")
 	public List<ReservationDTO> getByDay(@RequestBody ReservationSearchDTO search){
 		return reservationService.getByDay(search);
 	}

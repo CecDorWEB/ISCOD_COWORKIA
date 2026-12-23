@@ -2,6 +2,8 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { User } from '../models/user';
+import { LoginInfo } from '../models/loginInfo';
+import { LoginResponseDTO } from '../models/loginResponseDTO';
 
 @Injectable({
   providedIn: 'root',

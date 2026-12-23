@@ -15,8 +15,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.iscod.coworkia.controllers.DTO.InternalUserDTO;
 import com.iscod.coworkia.entities.InternalUser;
+import com.iscod.coworkia.entities.DTO.InternalUserDTO;
 import com.iscod.coworkia.services.InternalUserService;
 
 @RestController

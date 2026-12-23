@@ -33,12 +33,12 @@ public class JwtService {
 				.issuer("self")
 				.issuedAt(now)
 				.expiresAt(now.plus(1, ChronoUnit.DAYS))
-				.subject(authentication. getName())
+				.subject(authentication.getName())
 				.claim("scope", scope)
 				.build();
 		
 		JwtEncoderParameters jwtEncoderParameters = JwtEncoderParameters.from(JwsHeader.with(MacAlgorithm.HS256).build(), claims);
-		return this. jwtEncoder. encode(jwtEncoderParameters).getTokenValue();
+		return this.jwtEncoder.encode(jwtEncoderParameters).getTokenValue();
 	}
 
 }

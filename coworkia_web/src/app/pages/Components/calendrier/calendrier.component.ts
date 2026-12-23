@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { Site } from '../../../models/site';
 import { Zone } from '../../../models/zone';
 import { Post } from '../../../models/post';
@@ -7,6 +7,7 @@ import { Reservation } from '../../../models/reservation';
 import { ReservationService } from '../../../services/reservation.service';
 import { FilterService } from '../../../services/filter.service';
 import { RouterLink } from '@angular/router';
+import { AuthService } from '../../../services/auth.service';
 
 @Component({
   selector: 'app-calendrier',
@@ -14,7 +15,7 @@ import { RouterLink } from '@angular/router';
   templateUrl: './calendrier.component.html',
   styleUrl: './calendrier.component.css',
 })
-export class CalendrierComponent {
+export class CalendrierComponent implements OnChanges {
   @Input() selectedSite?: Site;
   @Input() selectedZone?: Zone;
   @Input() selectedPost?: Post;
@@ -26,6 +27,7 @@ export class CalendrierComponent {
   constructor(
     private reservationService: ReservationService,
     private filterService: FilterService,
+    public authService: AuthService,
   ) {}
 
   get datesBetween(): string[] {
@@ -62,6 +64,7 @@ export class CalendrierComponent {
   }
 
   loadReservations(): void {
+    console.log('Je charge mes réservations.');
     const search = {
       startingDate: this.startedDate,
       endingDate: this.endingDate,
@@ -82,6 +85,18 @@ export class CalendrierComponent {
 
   ngOnInit(): void {
     this.loadReservations();
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (
+      changes['selectedSite'] ||
+      changes['selectedZone'] ||
+      changes['selectedPost'] ||
+      changes['startedDate'] ||
+      changes['endingDate']
+    ) {
+      this.loadReservations();
+    }
   }
 
   isReserved(postId: number, day: string): boolean {

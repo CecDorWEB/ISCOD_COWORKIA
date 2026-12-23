@@ -48,16 +48,13 @@
 
 .recap_section {
   display: grid;
+  align-items: center;
   gap: 1em;
 }
 
 .check_dispo {
   color: red;
   text-align: center;
-}
-
-.form_error {
-  color: red;
 }
 
 @media screen and (min-width: 768px) {

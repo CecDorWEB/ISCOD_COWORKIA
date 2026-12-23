@@ -14,6 +14,8 @@ import { FilterService } from '../../services/filter.service';
 import { UserService } from '../../services/user.service';
 import { ReservationService } from '../../services/reservation.service';
 import { ToastrService } from 'ngx-toastr';
+import { AuthService } from '../../services/auth.service';
+import { LoginResponseDTO } from '../../models/loginResponseDTO';
 
 @Component({
   selector: 'app-reservation',
@@ -35,7 +37,7 @@ export class ReservationComponent implements OnInit {
   selectedPost?: Post;
   startedDate?: string;
   endingDate?: string;
-  selectedUser?: User;
+  selectedUser?: User | LoginResponseDTO;
 
   isDisponible?: boolean = false;
 
@@ -46,10 +48,12 @@ export class ReservationComponent implements OnInit {
     private userService: UserService,
     private reservationService: ReservationService,
     private toastr: ToastrService,
+    public authService: AuthService,
   ) {}
 
   users: User[] = [];
   sites: Site[] = [];
+  connectedUser: LoginResponseDTO | null = null;
 
   @ViewChild(CalendrierComponent)
   calendar?: CalendrierComponent;
@@ -61,14 +65,19 @@ export class ReservationComponent implements OnInit {
     this.startedDate = this.filterService.startedDate();
     this.endingDate = this.filterService.endingDate();
 
-    this.userService.getAllUsers().subscribe({
-      next: (data) => {
-        this.users = data;
-      },
-      error: (err) => {
-        console.error(err);
-      },
-    });
+    if (this.authService.getRole() === 'ADMIN')
+      this.userService.getAllUsers().subscribe({
+        next: (data) => {
+          this.users = data;
+        },
+        error: (err) => {
+          console.error(err);
+        },
+      });
+
+    if (this.authService.getRole() === 'USER') {
+      this.connectedUser = this.authService.getUser();
+    }
 
     this.checkDisponibility();
   }
@@ -121,8 +130,15 @@ export class ReservationComponent implements OnInit {
   }
 
   saveReservation(): void {
+    const userId =
+      this.authService.getRole() === 'ADMIN'
+        ? this.selectedUser?.id
+        : this.authService.getRole() === 'USER'
+          ? this.connectedUser?.id
+          : undefined;
+
     if (
-      !this.selectedUser ||
+      userId == null ||
       !this.startedDate ||
       !this.endingDate ||
       !this.selectedPost ||
@@ -135,7 +151,7 @@ export class ReservationComponent implements OnInit {
       startingDate: `${this.startedDate}T08:00:00`,
       endingDate: `${this.endingDate}T18:00:00`,
       postId: this.selectedPost?.id,
-      userId: this.selectedUser?.id,
+      userId: userId,
     };
 
     this.reservationService.addReservation(this.reservationDTO).subscribe({
