@@ -1,6 +1,32 @@
 <div class="banniere">
-  <h1>Bienvenue sur {{ title }} !</h1>
+  <h1>{{ title }} !</h1>
 </div>
-<section>
-  <p>Contenu</p>
+<section class="presentation_container">
+  @if (authService.isConnected()) {
+    <h1>Nos espaces de co-working !</h1>
+  } @else {
+    <h1>Découvrez nos espaces de co-working !</h1>
+  }
+
+  <div class="carrousel_container">
+    <button type="button" class="carrousel-btn" (click)="scrollCarousel(-1)">
+      ❮
+    </button>
+    <div class="carrousel" #carrousel>
+      <legend *ngFor="let zone of sites[0].zones">
+        <img src="espace_{{ zone.name }}.png" alt="Bureau {{ zone.name }}" />
+        <p>Espace {{ zone.name }}</p>
+      </legend>
+    </div>
+    <button type="button" class="carrousel-btn" (click)="scrollCarousel(1)">
+      ❯
+    </button>
+  </div>
+</section>
+<section class="accroche">
+  @if (authService.isConnected()) {
+  } @else {
+    <h1>N'attendez plus, connectez-vous pour Réserver un espace !</h1>
+    <a class="action_btn" routerLink="/login">Connexion</a>
+  }
 </section>

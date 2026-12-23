@@ -1,0 +1,74 @@
+.presentation_container {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+
+.presentation_container h1 {
+  text-align: center;
+}
+
+.carrousel_container {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.accroche {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  align-items: center;
+  margin: 1.5em;
+  font-family: var(--primary_font);
+}
+
+.carrousel {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 15px 0;
+  scrollbar-width: none;
+}
+
+.carrousel legend {
+  text-align: center;
+}
+
+.carrousel::-webkit-scrollbar {
+  display: none;
+}
+
+.carrousel img {
+  flex: 0 0 300px;
+  width: 420px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+  scroll-snap-align: start;
+  transition: transform 0.3s ease;
+}
+
+.carrousel img:hover {
+  transform: scale(1.03);
+}
+
+.carrousel-btn {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  background: var(--primary_color_light);
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.carrousel-btn:hover {
+  opacity: 0.8;
+}

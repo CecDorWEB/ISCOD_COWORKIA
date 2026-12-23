@@ -94,6 +94,7 @@ header {
 
 header > img {
   max-width: 14em;
+  cursor: pointer;
 }
 
 nav {
