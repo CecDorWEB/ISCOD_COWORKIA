@@ -42,6 +42,7 @@ public class PublicController {
 	            .orElseThrow();
 	    
 	    return new LoginResponseDTO(
+	    		user.getId(),
 	            token,
 	            user.getName(),
 	            user.getFirstname(),

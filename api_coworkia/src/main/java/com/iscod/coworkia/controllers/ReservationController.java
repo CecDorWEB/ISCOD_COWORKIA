@@ -52,7 +52,6 @@ public class ReservationController {
 	
 	@PostMapping("/consult")
 	@ResponseStatus(code = HttpStatus.OK)
-	@PreAuthorize("hasRole('ADMIN')")
 	public List<ReservationDTO> getByDay(@RequestBody ReservationSearchDTO search){
 		return reservationService.getByDay(search);
 	}
