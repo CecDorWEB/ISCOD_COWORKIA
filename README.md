@@ -8,6 +8,7 @@ Ajouter les variables de configurations:
 Ouvrir Run > Run Configurations...
 Sélectionner la configuration Spring Boot de l'application.
 Onglet Environment.
+
 Ajouter les variables suivantes :
   DB_URL=jdbc:h2:mem:coworkia
   DB_USER=choisir_votre_identifiant
