@@ -19,11 +19,11 @@ import com.iscod.coworkia.entities.InternalUser;
 import com.iscod.coworkia.entities.Post;
 import com.iscod.coworkia.entities.Reservation;
 import com.iscod.coworkia.entities.DTO.ReservationCreateDTO;
+import com.iscod.coworkia.entities.DTO.ReservationDTO;
 import com.iscod.coworkia.entities.DTO.ReservationSearchDTO;
 import com.iscod.coworkia.services.InternalUserService;
 import com.iscod.coworkia.services.PostService;
 import com.iscod.coworkia.services.ReservationService;
-import com.iscod.coworkia.services.DTO.ReservationDTO;
 
 @RestController
 @RequestMapping("/api/reservations")

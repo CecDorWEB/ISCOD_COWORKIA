@@ -8,9 +8,9 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Service;
 
 import com.iscod.coworkia.entities.Reservation;
+import com.iscod.coworkia.entities.DTO.ReservationDTO;
 import com.iscod.coworkia.entities.DTO.ReservationSearchDTO;
 import com.iscod.coworkia.repositories.ReservationRepository;
-import com.iscod.coworkia.services.DTO.ReservationDTO;
 
 @Service
 public class ReservationService extends BaseService<Reservation, Long> {

@@ -10,7 +10,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import com.iscod.coworkia.entities.Reservation;
-import com.iscod.coworkia.services.DTO.ReservationDTO;
+import com.iscod.coworkia.entities.DTO.ReservationDTO;
 
 @Repository
 public interface ReservationRepository extends JpaRepository<Reservation, Long>{
