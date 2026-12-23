@@ -48,6 +48,7 @@
 
 .recap_section {
   display: grid;
+  align-items: center;
   gap: 1em;
 }
 

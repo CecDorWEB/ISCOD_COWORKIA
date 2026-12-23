@@ -39,13 +39,7 @@ export class LoginComponent {
 
     this.authService.getConnexion(this.login).subscribe({
       next: (response) => {
-        this.authService.setTokenRole(response.token, response.role);
-
-        console.log(
-          'Utilisateur connecté :',
-          response.firstname,
-          response.name,
-        );
+        this.authService.setUserSession(response);
 
         console.log('Connexion réussie');
         this.errorMessage = '';

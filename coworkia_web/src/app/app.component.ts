@@ -17,9 +17,6 @@ export class AppComponent {
 
   logOut(): void {
     this.authService.logOut();
-
-    sessionStorage.removeItem('role');
-
     this.router.navigate(['/']);
   }
 }

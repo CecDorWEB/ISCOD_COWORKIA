@@ -6,8 +6,6 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthService);
   const token = authService.getToken();
 
-  console.log('2- Je passe par la authInterceptor');
-
   if (token) {
     req = req.clone({
       setHeaders: {

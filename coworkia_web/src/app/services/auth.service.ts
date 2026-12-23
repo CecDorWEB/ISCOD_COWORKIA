@@ -8,7 +8,7 @@ import { LoginResponseDTO } from '../models/loginResponseDTO';
   providedIn: 'root',
 })
 export class AuthService {
-  isConnected = signal(!!sessionStorage.getItem('token'));
+  isConnected = signal(!!this.getToken());
 
   private publicUrl = 'http://localhost:8080/api/public';
 
@@ -17,23 +17,26 @@ export class AuthService {
     return this.http.post<LoginResponseDTO>(`${this.publicUrl}/login`, login);
   }
 
-  setTokenRole(token: string, role: string): void {
-    sessionStorage.setItem('token', token);
-    sessionStorage.setItem('role', role);
+  setUserSession(response: LoginResponseDTO): void {
+    sessionStorage.setItem('user', JSON.stringify(response));
     this.isConnected.set(true);
   }
 
   logOut(): void {
-    sessionStorage.removeItem('token');
-    sessionStorage.removeItem('role');
+    sessionStorage.removeItem('user');
     this.isConnected.set(false);
   }
 
   getRole(): string | null {
-    return sessionStorage.getItem('role');
+    return this.getUser()?.role ?? null;
   }
 
   getToken(): string | null {
-    return sessionStorage.getItem('token');
+    return this.getUser()?.token ?? null;
+  }
+
+  getUser(): LoginResponseDTO | null {
+    const user = sessionStorage.getItem('user');
+    return user ? (JSON.parse(user) as LoginResponseDTO) : null;
   }
 }

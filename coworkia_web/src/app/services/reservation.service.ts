@@ -18,7 +18,6 @@ export class ReservationService {
   }
 
   addReservation(reservation: ReservationDTO): Observable<number> {
-    console.log('dans le service' + reservation.endingDate);
     return this.http.post<number>(this.apiUrl, reservation);
   }
 }
