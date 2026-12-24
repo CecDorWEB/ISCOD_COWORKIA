@@ -13,6 +13,15 @@
   font-family: var(--secondary_font);
 }
 
+.titre-filtres {
+  text-align: center;
+}
+
+.titre-filtres::before,
+.titre-filtres::after {
+  content: " — ";
+}
+
 @media screen and (min-width: 1024px) {
   .filter_container {
     margin: 0;

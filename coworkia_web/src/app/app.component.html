@@ -1,30 +1,40 @@
 <header>
-  <img src="Logo_blanc_complet.png" routerLink="/" />
+  <img
+    src="Logo_blanc_complet.png"
+    routerLink="/"
+    alt="Logo coworkia"
+    tabindex="0"
+    role="button"
+  />
   <nav>
     @if (authService.isConnected()) {
-      <a routerLink="/">Accueil</a>
+      <a routerLink="/" tabindex="0" role="button">Accueil</a>
       @if (
         authService.getRole() === "ADMIN" ||
         authService.getRole() === "USER" ||
         authService.getRole() === "ACCOUNTANT"
       ) {
-        <a routerLink="/spaces">Consulter les Sites</a>
+        <a routerLink="/spaces" tabindex="0" role="button"
+          >Consulter les Sites</a
+        >
       }
       @if (
         authService.getRole() === "ADMIN" || authService.getRole() === "USER"
       ) {
-        <a href="/reservation">Réservations</a>
+        <a href="/reservation" tabindex="0" role="button">Réservations</a>
       }
       @if (authService.getRole() === "ADMIN") {
-        <a routerLink="/dashboard">Tableau de bord</a>
+        <a routerLink="/dashboard" tabindex="0" role="button"
+          >Tableau de bord</a
+        >
       }
     }
   </nav>
   <nav>
     @if (authService.isConnected()) {
-      <a (click)="logOut()">Déconnexion</a>
+      <a (click)="logOut()" tabindex="0" role="button">Déconnexion</a>
     } @else {
-      <a routerLink="/login">Connexion</a>
+      <a routerLink="/login" tabindex="0" role="button">Connexion</a>
     }
   </nav>
 </header>

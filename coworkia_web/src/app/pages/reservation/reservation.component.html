@@ -232,7 +232,13 @@
         Veuillez renseigner les champs manquants.
       </p>
       @if (isDisponible) {
-        <button type="submit" class="action_btn" [disabled]="!isDisponible">
+        <button
+          type="submit"
+          class="action_btn"
+          [disabled]="!isDisponible"
+          tabindex="0"
+          role="button"
+        >
           Enregistrer la réservation
           <span class="deco_action_btn">&#10132;</span>
         </button>
